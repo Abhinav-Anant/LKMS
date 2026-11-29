@@ -1,17 +1,17 @@
-# Graph Report - landing-page-background-photo-52719e  (2026-11-02)
+# Graph Report - graphification-check-90d8cc  (2026-11-29)
 
 ## Corpus Check
-- 450 files · ~181,446 words
+- 450 files · ~165,231 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 19 file(s) not represented in the graph (top: (none) 5, .service 4, .example 3)
 
 ## Summary
-- 3439 nodes · 8792 edges · 168 communities (121 shown, 23 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 745 edges (avg confidence: 0.93)
+- 3658 nodes · 10287 edges · 178 communities (122 shown, 56 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 744 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ec91c26c`
+- Built from commit: `81e5e2fc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,19 +23,19 @@
 - App.tsx
 - SchoolProfile
 - app.ts
-- academics/models.py
-- django_db
-- utils.ts
+- Section
+- setup_school.py
+- class-variance-authority
 - admissions/views.py
 - frontend/package.json
 - setup_school.py
 - core/backup.py
 - AssessmentViewSet
-- dependencies
+- utils.ts
 - admissions/tests.py
 - react
 - labels.ts
-- InvoiceDetail.tsx
+- whatsapp
 - setup_wizard.py
 - chatbot.controller.ts
 - env.ts
@@ -43,24 +43,24 @@
 - users/views.py
 - portal/views.py
 - Invoice
-- SchoolClass
+- academics/views.py
 - bulk_import.py
-- formatDate
+- Button
 - AdmissionApplication
-- hooks/use-toast.ts
+- ErrorNote
 - fees/views.py
 - whatsapp-report.service.ts
 - as_api_errors
-- sidebar.tsx
+- exams/pdf.py
 - Setup.tsx
-- auth.service.ts
+- auth.controller.ts
 - report_table
 - campaign.service.ts
 - ISafeModeStore
 - core/views.py
 - dependencies
 - fees/services.py
-- auth.controller.ts
+- openai-assistant.service.ts
 - PrivateStorage
 - OutgoingMessage
 - toast.tsx
@@ -68,7 +68,7 @@
 - RedisSafeModeStore
 - lucide-react
 - as_user
-- knowledgeEngine.ts
+- PeriodSlot
 - pagination.tsx
 - reminder.service.ts
 - Student
@@ -76,8 +76,8 @@
 - MemorySafeModeStore
 - has_capability
 - message.service.ts
-- mongoose
-- messaging/views.py
+- SchoolClass
+- exams/views.py
 - HeroScene.tsx
 - safemode/index.ts
 - User
@@ -87,20 +87,20 @@
 - portal/tests.py
 - command.tsx
 - api.ts
-- send.controller.ts
+- tables.py
 - fees/admin.py
 - test_setup_school.py
 - outbox.py
-- devDependencies
-- apikey.controller.ts
+- StaffUserSerializer
+- list_backups
 - components.json
 - compilerOptions
-- local-reply.service.ts
+- StudentViewSet
 - seo.py
 - whatsapp.py
 - carousel.tsx
 - captcha.py
-- Notice
+- StudentGuardian
 - test_setup_wizard.py
 - parent_login.py
 - whatsapp-builder.service.ts
@@ -112,78 +112,88 @@
 - VPS deployment guide (Ubuntu 24.04)
 - core/models.py
 - SchoolProfileSerializer
-- StudentImportView
+- run
 - widget.js
 - conftest.py
 - LKMS school management system
 - UPI QR payment with staff verification
 - Invoice and receipt numbering
 - navigation-menu.tsx
-- SafeModeManager
+- migrate-safemode.ts
 - WhatsApp alerts
 - Admission workflow (submitted to admitted)
-- attendance/tests.py
-- campaign.controller.ts
+- AcademicSession
+- students/tests.py
 - drawer.tsx
 - Board/school format checklist
-- scripts
+- users/models.py
 - Command
 - send_whatsapp.py
-- certificates/tests.py
+- admission_options
 - _FakeBlastup
 - Setup wizard (deploy/setup_wizard.py)
-- settings.py
+- os
 - manage.py
-- messaging/admin.py
+- OptOut
 - wa
-- RandomPath
-- AcademicsConfig
-- AdmissionsConfig
-- AssessmentsConfig
-- AttendanceConfig
-- CertificatesConfig
-- CoreConfig
-- ExamsConfig
-- FeesConfig
-- MessagingConfig
-- NoticesConfig
-- PortalConfig
-- StudentsConfig
-- UsersConfig
+- academics/admin.py
+- django_apps
+- backup_status
+- assessments/tests.py
+- UpiSubmission
+- OutgoingMessageSerializer
+- input-otp.tsx
+- SafeModeTier
+- InvoiceListSerializer
+- .periods
+- Answers
+- Report
+- PageSizePagination
+- installment_plan
 - Lotus Kids School Fee UPI QR Code (example)
-- asgi.py
-- wsgi.py
-- 0004_school_branding_and_payments.py
+- admin
+- compression
+- express-validator
 - update.sh
-- sheet.tsx
+- pino-pretty
 - lkms-backend
 - scripts
 - CLAUDE.md
-- contact.controller.ts
+- prettier
+- swagger-ui-express
+- ts-jest
+- ts-node-dev
+- @types/bcryptjs
+- @types/compression
+- @types/cookie-parser
+- @types/jsonwebtoken
+- winston
+- xss-clean
+- zod@^3.23.8
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 254 edges
-2. `react` - 85 edges
-3. `SchoolProfile` - 75 edges
-4. `Enrollment` - 56 edges
-5. `Invoice` - 54 edges
-6. `Student` - 53 edges
-7. `AcademicSession` - 52 edges
-8. `AdmissionApplication` - 51 edges
-9. `formatDate()` - 50 edges
-10. `Section` - 49 edges
+2. `Button` - 116 edges
+3. `react` - 86 edges
+4. `ErrorNote()` - 85 edges
+5. `Input` - 82 edges
+6. `SchoolProfile` - 75 edges
+7. `record()` - 64 edges
+8. `Panel()` - 64 edges
+9. `Field()` - 57 edges
+10. `Enrollment` - 56 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Admission workflow (submitted to admitted)` --semantically_similar_to--> `Multi-School Admission Workflow`  [INFERRED] [semantically similar]
-  docs/ADMISSIONS.md → docs/ACHARYA_README.md
 - `robots.txt disallow all` --conceptually_related_to--> `whatsapp service (Blastup server)`  [INFERRED]
   whatsapp-server/server/public/robots.txt → docker-compose.yml
+- `Admission workflow (submitted to admitted)` --semantically_similar_to--> `Multi-School Admission Workflow`  [INFERRED] [semantically similar]
+  docs/ADMISSIONS.md → docs/ACHARYA_README.md
 - `test_only_one_current_session()` --uses--> `AcademicSession`  [INFERRED]
   backend/academics/tests.py → backend/academics/models.py
-- `test_form_filled_by_a_bot_is_refused()` --uses--> `AdmissionApplication`  [INFERRED]
-  backend/admissions/tests.py → backend/admissions/models.py
 - `AttendanceDaySerializer` --uses--> `AttendanceRecord`  [INFERRED]
   backend/portal/serializers.py → backend/attendance/models.py
+- `test_every_report_runs()` --uses--> `AttendanceRecord`  [INFERRED]
+  backend/portal/test_tables.py → backend/attendance/models.py
 
 ## Import Cycles
 - None detected.
@@ -193,259 +203,255 @@
 - **Scheduled server jobs (backup, fee reminders, WhatsApp sender)** — docs_backups_lkms_backup_timer, docs_deploy_lkms_fee_reminders_timer, docs_deploy_lkms_whatsapp_sender, docs_deploy_vps_deployment [EXTRACTED 1.00]
 - **Invoice to UPI payment to staff-verified receipt** — docs_fees_invoice, docs_fees_pay_link, docs_fees_upi_qr_payment, docs_fees_send_fee_reminders, docs_whatsapp_whatsapp_alerts [EXTRACTED 1.00]
 
-## Communities (168 total, 23 thin omitted)
+## Communities (178 total, 56 thin omitted)
 
 ### Community 0 - "lib/types.ts"
 Cohesion: 0.04
-Nodes (51): ATTENDANCE_LABELS, CONCESSION_STATUS_LABELS, useChildren(), ApplicationListItem, AttendanceMonthRow, AttendanceSheet, AttendanceStatus, BackupStatus (+43 more)
+Nodes (64): TimetableGrid(), ATTENDANCE_LABELS, WEEKDAYS, useChildren(), ApplicationListItem, Assessment, AttendanceMonthRow, AttendanceSheet (+56 more)
 
 ### Community 1 - "whatsapp.service.ts"
-Cohesion: 0.09
-Nodes (32): InstanceStatus, IWhatsAppInstance, WhatsAppInstance, whatsAppInstanceSchema, recordKnownChatsFromStore(), wrapBaileysSocket(), ApiRequestNode, connectingStates (+24 more)
+Cohesion: 0.07
+Nodes (37): @whiskeysockets/baileys, @whiskeysockets/baileys@^6.7.16, deleteSession(), getQR(), getStatus(), logout(), Chat, chatSchema (+29 more)
 
 ### Community 2 - "exams/views.py"
-Cohesion: 0.05
-Nodes (52): Command, atomic, BaseCommand, Create sample school data (classes, documents, fees, subjects, periods) for…, Document types, subjects, periods and the grade scale. Existing rows are kept., seed_reference_data(), bands(), grade_for() (+44 more)
+Cohesion: 0.06
+Nodes (27): bands(), grade_for(), percent(), ExamTerm, Meta, GradeBand, Meta, ReportCardEntry (+19 more)
 
 ### Community 3 - "cn"
-Cohesion: 0.05
-Nodes (62): navClass(), navClass(), Avatar, AvatarFallback, AvatarImage, Card, CardContent, CardDescription (+54 more)
+Cohesion: 0.04
+Nodes (86): navClass(), navClass(), Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage (+78 more)
 
 ### Community 4 - "App.tsx"
-Cohesion: 0.06
-Nodes (44): App(), queryClient, PhotoReel(), PublicLayout(), SchoolName(), StaffHome(), StaffLayout(), apiUrl() (+36 more)
+Cohesion: 0.07
+Nodes (48): App(), queryClient, PhotoReel(), ReelButton(), PublicLayout(), SchoolName(), StaffHome(), StaffLayout() (+40 more)
 
 ### Community 5 - "SchoolProfile"
-Cohesion: 0.11
-Nodes (15): _d(), Transfer certificate PDF. PLACEHOLDER layout until the school gives its…, tc_pdf(), The single school this installation serves. Only one row is allowed., Take the next number from the admission register. Call inside a transaction., SchoolProfile, _fit(), Command (+7 more)
+Cohesion: 0.09
+Nodes (18): tc_pdf(), png_file(), SchoolProfile, Meta, test_switching_it_off(), test_admin_sets_logo_qr_and_colour(), test_gallery_admin_adds_photos_everyone_sees_them(), test_health_and_public_school() (+10 more)
 
 ### Community 6 - "app.ts"
-Cohesion: 0.07
-Nodes (40): compression, cookie-parser, express, express-rate-limit, multer, swagger-jsdoc, swagger-ui-express, getMessages() (+32 more)
+Cohesion: 0.09
+Nodes (33): express, authenticate(), AuthRequest, requireAdmin(), apiLimiter, loginLimiter, qrLimiter, sendLimiter (+25 more)
 
-### Community 7 - "academics/models.py"
-Cohesion: 0.05
-Nodes (43): Who teaches which subject in which section. Gives the teacher marks entry for…, TeachingAssignment, can_enter_marks(), can_take_attendance(), Which sections a staff member may work with. Admin and principal may work with…, Sections the user teaches in (as class teacher or subject teacher), current…, sees_all(), teacher_sections() (+35 more)
+### Community 7 - "Section"
+Cohesion: 0.09
+Nodes (24): Section, Meta, can_take_attendance(), sees_all(), teacher_sections(), AttendanceRecord, Meta, Status (+16 more)
 
-### Community 8 - "django_db"
-Cohesion: 0.03
-Nodes (42): Migration, Migration, Migration, Migration, Migration, Migration, Migration, Migration (+34 more)
+### Community 8 - "setup_school.py"
+Cohesion: 0.04
+Nodes (41): Migration, Migration, Migration, Migration, Migration, Migration, Migration, Migration (+33 more)
 
-### Community 9 - "utils.ts"
-Cohesion: 0.11
-Nodes (17): Label, labelVariants, ToggleGroupContext, ToggleGroupItem, Toggle, toggleVariants, WHATSAPP_EVENT_LABELS, OptOut (+9 more)
+### Community 9 - "class-variance-authority"
+Cohesion: 0.21
+Nodes (11): class-variance-authority@^0.7.1, @radix-ui/react-toggle@^1.1.9, @radix-ui/react-toggle-group@^1.1.10, ToggleGroup, ToggleGroupContext, ToggleGroupItem, Toggle, toggleVariants (+3 more)
 
 ### Community 10 - "admissions/views.py"
-Cohesion: 0.06
-Nodes (46): AdmissionApplicationAdmin, DocumentInline, DocumentTypeAdmin, HistoryInline, register, Read-mostly: decisions go through the API so they are checked and audited., ApplicationDocument, ApplicationStatusChange (+38 more)
+Cohesion: 0.04
+Nodes (49): EnrollmentSerializer, Meta, AdmissionApplicationAdmin, DocumentInline, DocumentTypeAdmin, HistoryInline, ApplicationDocument, Meta (+41 more)
 
 ### Community 11 - "frontend/package.json"
-Cohesion: 0.04
-Nodes (47): eslint, @types/node, typescript, zod, name, private, type, version (+39 more)
+Cohesion: 0.03
+Nodes (85): dependencies, axios@^1.12.1, date-fns@^3.6.0, fflate@^0.8.2, @hookform/resolvers@^3.10.0, next-themes@^0.3.0, @radix-ui/react-aspect-ratio@^1.1.7, @radix-ui/react-collapsible@^1.1.11 (+77 more)
 
 ### Community 12 - "setup_school.py"
-Cohesion: 0.09
-Nodes (35): current_session_dates(), Answers, ask(), ask_yes(), bell_times(), check_amount(), check_colour(), check_date() (+27 more)
+Cohesion: 0.15
+Nodes (14): ask(), ask_yes(), check_amount(), check_colour(), check_list(), choice(), class_code(), Command (+6 more)
 
 ### Community 13 - "core/backup.py"
-Cohesion: 0.06
-Nodes (49): backup_dir(), BackupError, check(), copy_offsite(), create_backup(), _db(), _dump_database(), _last_migrations() (+41 more)
+Cohesion: 0.10
+Nodes (22): backup_dir(), BackupError, check(), copy_offsite(), create_backup(), _db(), _dump_database(), _last_migrations() (+14 more)
 
 ### Community 14 - "AssessmentViewSet"
-Cohesion: 0.14
-Nodes (12): AssessmentSerializer, MarkRowSerializer, MarkSheetRowSerializer, MarkSheetSerializer, Meta, SaveMarksSerializer, AssessmentViewSet, action (+4 more)
+Cohesion: 0.11
+Nodes (15): can_enter_marks(), AssessmentAdmin, MarkInline, Assessment, Meta, Mark, Meta, AssessmentSerializer (+7 more)
 
-### Community 15 - "dependencies"
-Cohesion: 0.04
-Nodes (53): dependencies, axios, class-variance-authority, clsx, cmdk, date-fns, embla-carousel-react, fflate (+45 more)
+### Community 15 - "utils.ts"
+Cohesion: 0.05
+Nodes (30): clsx@^2.1.1, @radix-ui/react-avatar@^1.1.10, @radix-ui/react-hover-card@^1.1.14, @radix-ui/react-popover@^1.1.14, @radix-ui/react-progress@^1.1.7, @radix-ui/react-scroll-area@^1.2.9, @radix-ui/react-separator@^1.1.7, @radix-ui/react-slider@^1.3.5 (+22 more)
 
 ### Community 16 - "admissions/tests.py"
-Cohesion: 0.07
-Nodes (37): apply(), approved_application(), test_aadhaar_is_masked_for_office_staff(), test_admit_checks_section_class_and_capacity(), test_admit_creates_student_guardians_and_enrollment(), test_application_numbers_are_sequential(), test_approval_waits_for_verified_documents(), test_decided_application_cannot_be_edited_or_receive_documents() (+29 more)
+Cohesion: 0.13
+Nodes (29): AdmissionApplication, Meta, Status, apply(), approved_application(), test_aadhaar_is_masked_for_office_staff(), test_admit_checks_section_class_and_capacity(), test_admit_creates_student_guardians_and_enrollment() (+21 more)
 
 ### Community 17 - "react"
-Cohesion: 0.13
-Nodes (36): CaptchaGate(), Challenge, Field(), FieldProps, ErrorNote(), Panel(), Alert, AlertDescription (+28 more)
+Cohesion: 0.15
+Nodes (30): Challenge, Field(), FieldProps, Alert, AlertDescription, alertVariants, api, ApiError (+22 more)
 
 ### Community 18 - "labels.ts"
-Cohesion: 0.05
-Nodes (53): ACCEPT, DocumentUploader(), Props, UploadedState, OneTimeSecret(), INVOICE_STYLE, STATUS_STYLE, StatusBadge() (+45 more)
+Cohesion: 0.06
+Nodes (52): CaptchaGate(), ACCEPT, DocumentUploader(), Props, UploadedState, INVOICE_STYLE, STATUS_STYLE, StatusBadge() (+44 more)
 
-### Community 19 - "InvoiceDetail.tsx"
-Cohesion: 0.17
-Nodes (25): NativeSelect(), InvoiceBadge(), Table, TableBody, TableCell, TableFooter, TableHead, TableHeader (+17 more)
+### Community 19 - "whatsapp"
+Cohesion: 0.05
+Nodes (37): context, dockerfile, MONGODB_URI, POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, REDIS_URL, interval (+29 more)
 
 ### Community 20 - "setup_wizard.py"
-Cohesion: 0.08
-Nodes (43): ask(), ask_settings(), ask_yes(), backend_values(), check_absolute(), check_db_name(), check_domain(), check_email() (+35 more)
+Cohesion: 0.09
+Nodes (29): ask(), ask_settings(), ask_yes(), backend_values(), check_absolute(), check_db_name(), check_domain(), check_email() (+21 more)
 
 ### Community 21 - "chatbot.controller.ts"
-Cohesion: 0.08
-Nodes (21): handleWidgetMessage(), replyToLead(), updateChatbot(), testKnowledgeQuery(), Chatbot, chatbotRuleSchema, chatbotSchema, IChatbot (+13 more)
+Cohesion: 0.07
+Nodes (32): handleWidgetMessage(), replyToLead(), updateChatbot(), testKnowledgeQuery(), Chatbot, chatbotRuleSchema, chatbotSchema, IChatbot (+24 more)
 
 ### Community 22 - "env.ts"
-Cohesion: 0.12
-Nodes (28): socket.io, createApp(), attemptConnection(), connectDatabase(), Env, envSchema, localEnv, parsed (+20 more)
+Cohesion: 0.06
+Nodes (47): @hapi/boom, jsonwebtoken, mongoose, createApp(), attemptConnection(), connectDatabase(), disconnectDatabase(), env (+39 more)
 
 ### Community 23 - "server/package.json"
-Cohesion: 0.04
-Nodes (46): bcryptjs, cors, express-mongo-sanitize, express-validator, helmet, hpp, ioredis, jest (+38 more)
+Cohesion: 0.11
+Nodes (18): cors, helmet, qrcode, @types/qrcode, @types/uuid, author, cors@^2.8.5, helmet@^7.1.0 (+10 more)
 
 ### Community 24 - "users/views.py"
-Cohesion: 0.06
-Nodes (35): ChangePasswordSerializer, IssuedCodeSerializer, LoginSerializer, MeSerializer, Meta, _mobile(), ParentCodeRequestSerializer, ParentCodeVerifySerializer (+27 more)
+Cohesion: 0.07
+Nodes (20): ChangePasswordSerializer, IssuedCodeSerializer, LoginSerializer, MeSerializer, Meta, ParentCodeRequestSerializer, ParentCodeVerifySerializer, PermissionMatrixSerializer (+12 more)
 
 ### Community 25 - "portal/views.py"
-Cohesion: 0.10
-Nodes (39): pdf_download(), Mode, Payment, pdf_response(), AlertsPreferenceSerializer, Meta, ParentNoticeSerializer, parent_notices() (+31 more)
+Cohesion: 0.09
+Nodes (35): report_cards_pdf(), pdf_download(), Payment, Meta, Mode, Status, pdf_response(), AlertsPreferenceSerializer (+27 more)
 
 ### Community 26 - "Invoice"
-Cohesion: 0.11
-Nodes (35): FeeHead, Invoice, What one student owes for one installment., A kind of charge, e.g. Tuition fee, Admission fee, Annual charges., class1(), frontend_url(), generate(), invoice() (+27 more)
+Cohesion: 0.12
+Nodes (33): Invoice, Meta, Status, class1(), current(), frontend_url(), generate(), invoice() (+25 more)
 
-### Community 27 - "SchoolClass"
-Cohesion: 0.06
-Nodes (48): AcademicSessionAdmin, EnrollmentAdmin, register, SchoolClassAdmin, SectionAdmin, TeachingAssignmentAdmin, TimetableEntryAdmin, Meta (+40 more)
+### Community 27 - "academics/views.py"
+Cohesion: 0.09
+Nodes (25): TeachingAssignment, Meta, AcademicSessionSerializer, Meta, PeriodSlotSerializer, Meta, SchoolClassSerializer, Meta (+17 more)
 
 ### Community 28 - "bulk_import.py"
-Cohesion: 0.06
-Nodes (57): Migration, get_private_storage(), Private file storage for student documents and photos. Files live under…, GuardianAdmin, register, StudentAdmin, StudentGuardianInline, _aadhaar() (+49 more)
+Cohesion: 0.16
+Nodes (22): _aadhaar(), check(), fail(), take(), _choice(), _class_lookup(), Column, _date() (+14 more)
 
-### Community 29 - "formatDate"
-Cohesion: 0.07
-Nodes (37): formatDate(), formatMoney(), todayISO(), Dashboard, FeeAmount, Installment, PayPage, PublicInvoice (+29 more)
+### Community 29 - "Button"
+Cohesion: 0.14
+Nodes (55): NativeSelect(), InvoiceBadge(), Button, Input, Table, TableBody, TableCell, TableFooter (+47 more)
 
 ### Community 30 - "AdmissionApplication"
 Cohesion: 0.15
-Nodes (19): AdmissionApplication, hash_token(), Allocate the next application number for a session, e.g. LK-2026-27-00001., Status, add_document(), admit(), age_on(), approve() (+11 more)
+Nodes (12): hash_token(), add_document(), admit(), age_on(), approve(), check_age(), create_application(), _find_or_create_guardian() (+4 more)
 
-### Community 31 - "hooks/use-toast.ts"
-Cohesion: 0.17
-Nodes (14): Toaster(), Action, ActionType, actionTypes, addToRemoveQueue(), dispatch(), genId(), listeners (+6 more)
+### Community 31 - "ErrorNote"
+Cohesion: 0.07
+Nodes (52): OneTimeSecret(), ErrorNote(), Badge(), BadgeProps, badgeVariants, Action, ActionType, actionTypes (+44 more)
 
 ### Community 32 - "fees/views.py"
-Cohesion: 0.10
-Nodes (35): client_ip(), Installment, A point in the session when fees fall due, e.g. Quarter 1 due 10 April., ApproveUpiSerializer, DecisionSerializer, FeeAmountBulkSerializer, FeeAmountRowSerializer, FeeAmountSerializer (+27 more)
+Cohesion: 0.07
+Nodes (32): Command, FeeHead, Meta, Installment, Meta, ApproveUpiSerializer, FeeAmountBulkSerializer, FeeAmountRowSerializer (+24 more)
 
 ### Community 33 - "whatsapp-report.service.ts"
 Cohesion: 0.18
 Nodes (15): DeliveryStatus, historyEntrySchema, IReminder, Reminder, ReminderActionType, reminderSchema, ReminderStatus, campaignReport() (+7 more)
 
 ### Community 34 - "as_api_errors"
-Cohesion: 0.10
-Nodes (18): as_api_errors(), Turn validation errors raised by the services into 400 responses., ConcessionSerializer, PaymentSerializer, ReasonSerializer, ConcessionViewSet, DailyCollectionView, InvoiceViewSet (+10 more)
-
-### Community 35 - "sidebar.tsx"
 Cohesion: 0.07
-Nodes (32): Separator, Sidebar, SidebarContent, SidebarContext, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent (+24 more)
+Nodes (22): client_ip(), as_api_errors(), ConcessionSerializer, Meta, DecisionSerializer, GenerateInvoicesSerializer, PaymentSerializer, Meta (+14 more)
+
+### Community 35 - "exams/pdf.py"
+Cohesion: 0.18
+Nodes (7): _d(), draw_report_card(), grid_row(), _fit(), receipt_pdf(), total(), _rupees()
 
 ### Community 36 - "Setup.tsx"
-Cohesion: 0.10
-Nodes (28): TimetableGrid(), TabsContent, TabsList, TabsTrigger, ALL, sectionLabel(), useSections(), useSessions() (+20 more)
+Cohesion: 0.17
+Nodes (23): Panel(), TabsContent, TabsList, TabsTrigger, ALL, sectionLabel(), useSections(), useSessions() (+15 more)
 
-### Community 37 - "auth.service.ts"
-Cohesion: 0.12
-Nodes (15): @hapi/boom, jsonwebtoken, login(), register(), ISession, Session, sessionSchema, LoginParams (+7 more)
+### Community 37 - "auth.controller.ts"
+Cohesion: 0.15
+Nodes (17): deleteApiKey(), changePassword(), COOKIE_OPTIONS, login(), logout(), register(), updateAISettings(), uploadChatTraining() (+9 more)
 
 ### Community 38 - "report_table"
 Cohesion: 0.47
-Nodes (6): _plain(), api_view, extend_schema, permission_classes, report_list(), report_table()
+Nodes (3): _plain(), report_list(), report_table()
 
 ### Community 39 - "campaign.service.ts"
-Cohesion: 0.07
-Nodes (31): deleteMessage(), getChats(), listLeads(), getContact(), Campaign, campaignSchema, ICampaign, ICampaignButton (+23 more)
+Cohesion: 0.06
+Nodes (49): deleteCampaign(), getCampaign(), getCampaignLogs(), listCampaigns(), reCampaign(), deleteMessage(), getChats(), getMessages() (+41 more)
+
+### Community 40 - "ISafeModeStore"
+Cohesion: 0.13
+Nodes (4): createSafeModeRouter(), SafeModeManager, ISafeModeStore, main()
 
 ### Community 41 - "core/views.py"
-Cohesion: 0.10
-Nodes (21): AuditLogSerializer, GalleryPhotoSerializer, Meta, PublicSchoolSerializer, Photos are re-saved as JPEG, at most 1600 px wide, without the camera's details…, AuditLogViewSet, CaptchaView, GalleryViewSet (+13 more)
+Cohesion: 0.14
+Nodes (8): PublicSchoolSerializer, Meta, CaptchaView, health(), _picture_response(), public_school(), school_logo(), school_upi_qr()
 
 ### Community 42 - "dependencies"
 Cohesion: 0.07
-Nodes (30): dependencies, bcryptjs, compression, cookie-parser, cors, dotenv, express, express-mongo-sanitize (+22 more)
+Nodes (30): bcryptjs, cookie-parser, express-mongo-sanitize, express-rate-limit, hpp, ioredis, pino, sharp (+22 more)
 
 ### Community 43 - "fees/services.py"
-Cohesion: 0.07
-Nodes (44): Write an audit entry for `obj`. `request` may be None for system actions., record(), Counter, Gap-free running numbers, e.g. receipt numbers per session., Return the next number for `key`. Call inside a transaction so a rollback…, Remind parents about fees due soon or overdue. Run daily, e.g. from cron: 0 9 *…, Concession, InvoiceLine (+36 more)
+Cohesion: 0.06
+Nodes (26): record(), GalleryViewSet, GradeBandViewSet, Concession, Kind, Meta, Status, InvoiceLine (+18 more)
 
-### Community 44 - "auth.controller.ts"
-Cohesion: 0.10
-Nodes (27): disconnectDatabase(), changePassword(), COOKIE_OPTIONS, getAICreditStatus(), logout(), updateAISettings(), IUser, User (+19 more)
-
-### Community 45 - "PrivateStorage"
-Cohesion: 0.33
-Nodes (3): PrivateStorage, Reads PRIVATE_MEDIA_ROOT on every use, so it always follows the current…, FileSystemStorage
+### Community 44 - "openai-assistant.service.ts"
+Cohesion: 0.08
+Nodes (36): getAICreditStatus(), AITrainingMessage, schema, ChatbotLead, chatbotLeadMessageSchema, chatbotLeadSchema, IChatbotLead, IChatbotLeadData (+28 more)
 
 ### Community 46 - "OutgoingMessage"
-Cohesion: 0.14
-Nodes (30): Kind, Meta, OutgoingMessage, One WhatsApp message: queued by `core.notify`, sent by the `send_whatsapp`…, Status, Send what is due, within the per-minute limit. Returns how many were sent., send_due(), _alerts() (+22 more)
+Cohesion: 0.12
+Nodes (26): OutgoingMessage, Kind, Meta, Status, send_due(), _alerts(), request_code(), test_absence_alert_only_for_today_and_only_once() (+18 more)
 
 ### Community 47 - "toast.tsx"
-Cohesion: 0.26
-Nodes (10): Toast, ToastAction, ToastActionElement, ToastClose, ToastDescription, ToastProps, ToastTitle, toastVariants (+2 more)
+Cohesion: 0.24
+Nodes (12): @radix-ui/react-toast@^1.2.14, Toast, ToastAction, ToastActionElement, ToastClose, ToastDescription, ToastProps, ToastTitle (+4 more)
 
 ### Community 48 - "form.tsx"
-Cohesion: 0.10
-Nodes (20): Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator(), FormControl (+12 more)
+Cohesion: 0.13
+Nodes (18): @radix-ui/react-label@^2.1.7, @radix-ui/react-slot@^1.2.3, react-hook-form@^7.61.1, FormControl, FormDescription, FormFieldContext, FormFieldContextValue, FormItem (+10 more)
 
 ### Community 50 - "lucide-react"
-Cohesion: 0.09
-Nodes (18): AccordionContent, AccordionItem, AccordionTrigger, Checkbox, InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot (+10 more)
+Cohesion: 0.07
+Nodes (27): lucide-react@^0.462.0, @radix-ui/react-accordion@^1.2.11, @radix-ui/react-checkbox@^1.3.2, @radix-ui/react-radio-group@^1.3.7, @radix-ui/react-select@^2.2.5, react-resizable-panels@^2.1.9, AccordionContent, AccordionItem (+19 more)
 
 ### Community 51 - "as_user"
-Cohesion: 0.14
-Nodes (18): create_test(), test_marks_above_maximum_are_refused(), test_subject_teacher_enters_and_publishes_marks(), test_teacher_cannot_create_tests_for_subjects_they_do_not_teach(), test_teachers_only_see_their_own_subjects(), as_user(), test_class_result_sheet(), test_class_teacher_writes_remarks_but_subject_teacher_cannot() (+10 more)
+Cohesion: 0.12
+Nodes (24): payload(), school_day(), test_class_teacher_marks_and_corrects_attendance(), test_future_dates_and_old_dates_are_refused_for_teachers(), test_month_summary(), test_students_from_other_sections_are_refused(), test_subject_teacher_can_view_but_not_mark(), test_teacher_of_another_class_cannot_see_the_register() (+16 more)
 
-### Community 52 - "knowledgeEngine.ts"
-Cohesion: 0.19
-Nodes (17): IChatbotKnowledge, buildSuggestions(), detectIntent(), expandWithContext(), getSession(), Intent, INTENT_PATTERNS, MatchResult (+9 more)
+### Community 52 - "PeriodSlot"
+Cohesion: 0.15
+Nodes (9): PeriodSlot, Meta, TimetableEntry, Meta, Weekday, test_only_one_current_session(), test_teacher_sees_only_own_sections_and_timetable(), test_timetable_refuses_a_teacher_in_two_places_at_once() (+1 more)
 
 ### Community 53 - "pagination.tsx"
 Cohesion: 0.09
-Nodes (22): AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay, AlertDialogTitle (+14 more)
+Nodes (24): @radix-ui/react-alert-dialog@^1.1.14, react-day-picker@^8.10.1, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter(), AlertDialogHeader() (+16 more)
 
 ### Community 54 - "reminder.service.ts"
-Cohesion: 0.17
-Nodes (24): Contact, IContact, createReminderFromMessage(), createSendMessage(), deliveryJid(), directPhoneContact(), findContacts(), flexibleSend() (+16 more)
+Cohesion: 0.14
+Nodes (28): cancel(), update(), Contact, IContact, cancelTask(), createReminderFromMessage(), createSendMessage(), deliveryJid() (+20 more)
 
 ### Community 55 - "Student"
-Cohesion: 0.08
-Nodes (38): AcademicSession, A school year, e.g. 2026-27 (1 April to 31 March)., Section, Current-session Class 1 A with two students (siblings share a father), a class…, school(), test_green_valley_from_its_answers_file_without_questions(), band(), Command (+30 more)
+Cohesion: 0.20
+Nodes (19): Student, Meta, Status, jpeg(), photo_zip(), row(), sheet(), test_browser_flow_checks_photo_names_then_uploads_photos_by_admission_number() (+11 more)
 
 ### Community 56 - "devDependencies"
-Cohesion: 0.08
-Nodes (24): devDependencies, eslint, jest, prettier, ts-jest, ts-node, ts-node-dev, @types/bcryptjs (+16 more)
-
-### Community 57 - "MemorySafeModeStore"
-Cohesion: 0.14
-Nodes (4): defaultState(), MemorySafeModeStore, PhoneState, todayUtc()
+Cohesion: 0.07
+Nodes (29): jest, ts-node, @types/cors, @types/express, @types/hpp, @types/jest, @types/multer, @types/swagger-jsdoc (+21 more)
 
 ### Community 58 - "has_capability"
-Cohesion: 0.08
-Nodes (17): has_permission(), has_capability(), The roles holding a capability, including the school's own choices in its…, roles_for(), NoticeViewSet, Staff notice board. Managers (admin, principal, office) post to anyone;…, Queue the notice on WhatsApp once, for parents of the chosen sections (or the…, send_to_parents() (+9 more)
+Cohesion: 0.12
+Nodes (8): has_capability(), Notice, Audience, Meta, NoticeSerializer, Meta, NoticeViewSet, send_to_parents()
 
 ### Community 59 - "message.service.ts"
-Cohesion: 0.21
-Nodes (22): getChat(), markRead(), executeCampaign(), getChatById(), markChatRead(), fetchBuffer(), getConnectedSocket(), persistOutgoingMessage() (+14 more)
+Cohesion: 0.07
+Nodes (43): multer, multer@^1.4.5-lts.1, getChat(), markRead(), fileFilter(), sendAudio(), sendButton(), sendDocument() (+35 more)
 
-### Community 60 - "mongoose"
-Cohesion: 0.13
-Nodes (14): mongoose, @whiskeysockets/baileys, Chat, chatSchema, IChat, contactSchema, IMessage, Message (+6 more)
+### Community 60 - "SchoolClass"
+Cohesion: 0.15
+Nodes (7): SchoolClass, Meta, Subject, Meta, Command, current_session_dates(), seed_reference_data()
 
-### Community 61 - "messaging/views.py"
-Cohesion: 0.16
-Nodes (11): OptOut, A number that asked not to get WhatsApp alerts. Sign-in codes the parent asks…, Meta, OptOutSerializer, OutgoingMessageSerializer, QrSerializer, WhatsAppStatusSerializer, OptOutViewSet (+3 more)
+### Community 61 - "exams/views.py"
+Cohesion: 0.05
+Nodes (17): BackupFileSerializer, GalleryPhoto, Meta, Can(), has_permission(), ReadOrManage, roles_for(), AuditLogSerializer (+9 more)
 
 ### Community 62 - "HeroScene.tsx"
-Cohesion: 0.21
-Nodes (13): canRun3D(), Hero3D(), HeroFallback(), HeroScene, blockFace(), build(), canvas(), HeroScene() (+5 more)
+Cohesion: 0.24
+Nodes (12): canRun3D(), Hero3D(), HeroFallback(), HeroScene, blockFace(), build(), canvas(), HeroScene() (+4 more)
 
 ### Community 63 - "safemode/index.ts"
 Cohesion: 0.25
 Nodes (12): safeModeErrorHandler(), SafeModeError, SafeModeErrorCode, computeNextTier(), getTierConfig(), LINK_REGEX, SENDING_WINDOW_END_UTC, SENDING_WINDOW_START_UTC (+4 more)
 
 ### Community 64 - "User"
-Cohesion: 0.18
-Nodes (11): AbstractUser, make_user(), A login. Staff sign in with username and password; parents with their mobile…, Role, User, test_login_returns_tokens_and_capabilities(), test_logout_blacklists_refresh_token(), test_principal_cannot_create_or_reset_administrators() (+3 more)
+Cohesion: 0.17
+Nodes (10): _client(), make_user(), User, Role, test_login_returns_tokens_and_capabilities(), test_logout_blacklists_refresh_token(), test_principal_cannot_create_or_reset_administrators(), test_reset_password_forces_a_change() (+2 more)
 
 ### Community 65 - "compilerOptions"
 Cohesion: 0.10
@@ -457,43 +463,43 @@ Nodes (20): compilerOptions, declaration, declarationMap, emitDecoratorMetadata,
 
 ### Community 67 - "templates.py"
 Cohesion: 0.21
-Nodes (19): _about(), admission_status_changed(), admission_submitted(), attendance_absent(), _date(), fee_payment_received(), fee_reminder(), fee_upi_rejected() (+11 more)
+Nodes (17): _about(), admission_status_changed(), admission_submitted(), attendance_absent(), _date(), fee_payment_received(), fee_reminder(), fee_upi_rejected() (+9 more)
 
 ### Community 68 - "portal/tests.py"
-Cohesion: 0.11
-Nodes (21): AssessmentAdmin, MarkInline, register, Assessment, Mark, Meta, A test or exam in one subject for one section, e.g. Unit Test 1 in Class 3 A…, marked() (+13 more)
+Cohesion: 0.20
+Nodes (10): code_from_log(), sign_in(), test_code_works_once_and_expires(), test_parent_accounts_cannot_use_staff_login(), test_parent_cannot_use_staff_pages_or_other_children(), test_parent_fees_show_pay_link_and_receipts(), test_parent_signs_in_with_a_code_and_sees_both_children(), test_teachers_cannot_issue_parent_codes() (+2 more)
 
 ### Community 69 - "command.tsx"
 Cohesion: 0.11
-Nodes (17): Command, CommandDialogProps, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator (+9 more)
+Nodes (19): cmdk@^1.1.1, @radix-ui/react-dialog@^1.1.14, Command, CommandDialog(), CommandDialogProps, CommandEmpty, CommandGroup, CommandInput (+11 more)
 
 ### Community 70 - "api.ts"
-Cohesion: 0.18
-Nodes (13): describeError(), onSignedOut(), readRefresh(), refreshAccess(), request(), RequestOptions, send(), tokens (+5 more)
+Cohesion: 0.17
+Nodes (18): describeError(), fetchFileUrl(), onSignedOut(), readRefresh(), refreshAccess(), request(), RequestOptions, send() (+10 more)
 
-### Community 71 - "send.controller.ts"
-Cohesion: 0.16
-Nodes (18): uuid, fileFilter(), sendAudio(), sendButton(), sendDocument(), sendImage(), sendSlider(), sendText() (+10 more)
+### Community 71 - "tables.py"
+Cohesion: 0.23
+Nodes (14): admissions(), attendance(), ColumnSerializer, fee_dues(), _label(), low_attendance(), _month(), _pct() (+6 more)
 
 ### Community 72 - "fees/admin.py"
 Cohesion: 0.16
-Nodes (13): ConcessionAdmin, FeeAmountInline, FeeHeadAdmin, InstallmentAdmin, InvoiceAdmin, LineInline, PaymentAdmin, PaymentInline (+5 more)
+Nodes (11): ConcessionAdmin, FeeAmountInline, FeeHeadAdmin, InstallmentAdmin, InvoiceAdmin, LineInline, PaymentAdmin, PaymentInline (+3 more)
 
 ### Community 73 - "test_setup_school.py"
-Cohesion: 0.21
-Nodes (10): Person, manage.py setup_school: every question a new school needs, with the example…, Answers each question by matching words in it; Enter (the suggestion) otherwise., run(), test_accept_defaults_stops_at_a_missing_answer(), test_lotus_kids_interactively(), test_replaces_placeholder_classes_and_fees(), test_running_again_keeps_everything() (+2 more)
+Cohesion: 0.15
+Nodes (10): Person, run(), test_accept_defaults_stops_at_a_missing_answer(), test_green_valley_from_its_answers_file_without_questions(), test_lotus_kids_interactively(), test_replaces_placeholder_classes_and_fees(), test_running_again_keeps_everything(), band() (+2 more)
 
 ### Community 74 - "outbox.py"
-Cohesion: 0.15
-Nodes (17): due_messages(), expire_stale(), _failed(), in_quiet_hours(), queue(), Queue and send WhatsApp messages. `queue()` is called by `core.notify` inside…, Staff asked to send a failed message again., Turn a notify() event into queued messages. Returns the rows created. (+9 more)
+Cohesion: 0.17
+Nodes (9): due_messages(), expire_stale(), _failed(), in_quiet_hours(), queue(), _redact(), send_one(), sent_in_last_minute() (+1 more)
 
-### Community 75 - "devDependencies"
-Cohesion: 0.11
-Nodes (18): devDependencies, autoprefixer, eslint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals, postcss (+10 more)
+### Community 75 - "StaffUserSerializer"
+Cohesion: 0.13
+Nodes (5): _mobile(), StaffUserSerializer, Meta, StaffUserViewSet, temporary_password()
 
-### Community 76 - "apikey.controller.ts"
-Cohesion: 0.20
-Nodes (9): createApiKey(), deleteApiKey(), deleteSession(), logout(), reconnect(), ApiKey, apiKeySchema, IApiKey (+1 more)
+### Community 76 - "list_backups"
+Cohesion: 0.14
+Nodes (6): list_backups(), prune(), _stamp(), to_keep(), Command, test_retention_keeps_daily_weekly_and_monthly()
 
 ### Community 77 - "components.json"
 Cohesion: 0.12
@@ -503,53 +509,53 @@ Nodes (16): aliases, components, hooks, lib, ui, utils, rsc, $schema (+8 more)
 Cohesion: 0.12
 Nodes (15): compilerOptions, allowImportingTsExtensions, isolatedModules, lib, module, moduleDetection, moduleResolution, noEmit (+7 more)
 
-### Community 79 - "local-reply.service.ts"
-Cohesion: 0.25
-Nodes (9): uploadChatTraining(), AITrainingMessage, schema, basicReply(), generateLocalLearnedReply(), normalize(), safeLearnedReply(), similarity() (+1 more)
+### Community 79 - "StudentViewSet"
+Cohesion: 0.18
+Nodes (3): StudentListSerializer, Meta, StudentViewSet
 
 ### Community 80 - "seo.py"
-Cohesion: 0.23
-Nodes (10): GalleryPhoto, Meta, A photo of school life, shown to everyone on the website's gallery., _base_url(), _class_range(), _head(), page(), What search engines and link previews see: the React app's index.html with the… (+2 more)
+Cohesion: 0.36
+Nodes (6): _base_url(), _class_range(), _head(), page(), robots(), sitemap()
 
 ### Community 81 - "whatsapp.py"
-Cohesion: 0.15
-Nodes (19): summary(), test_http_client_talks_to_the_blastup_api(), api_view, extend_schema, permission_classes, qr_view(), Is the school's WhatsApp number connected, and how is the queue doing., QR code to link the school's phone (WhatsApp > Linked devices). (+11 more)
+Cohesion: 0.13
+Nodes (10): summary(), test_http_client_talks_to_the_blastup_api(), qr_view(), reconnect_view(), status_view(), _call(), qr_code(), reconnect() (+2 more)
 
 ### Community 82 - "carousel.tsx"
-Cohesion: 0.17
-Nodes (14): Carousel, CarouselApi, CarouselContent, CarouselContext, CarouselContextProps, CarouselItem, CarouselNext, CarouselOptions (+6 more)
+Cohesion: 0.16
+Nodes (15): embla-carousel-react@^8.6.0, Carousel, CarouselApi, CarouselContent, CarouselContext, CarouselContextProps, CarouselItem, CarouselNext (+7 more)
 
 ### Community 83 - "captcha.py"
-Cohesion: 0.22
-Nodes (13): _answer_hash(), enabled(), new_challenge(), _picture(), A self-hosted picture CAPTCHA for the public forms. No outside service, no…, True the first time a nonce is seen; False on a replay., Checks the typed letters. Returns a pass token, or None. A challenge can be…, Call at the top of a public form's POST. Raises a 400 unless the form carries a… (+5 more)
+Cohesion: 0.16
+Nodes (8): _answer_hash(), enabled(), new_challenge(), _picture(), require(), _use_once(), verify_answer(), UsedCaptcha
 
-### Community 84 - "Notice"
-Cohesion: 0.17
-Nodes (8): NoticeAdmin, register, Audience, Meta, Notice, An announcement for staff, parents or both, optionally limited to some sections., test_teacher_cannot_edit_someone_elses_notice(), test_teacher_posts_only_to_parents_of_own_sections()
+### Community 84 - "StudentGuardian"
+Cohesion: 0.13
+Nodes (9): AttendanceRecordAdmin, NoticeAdmin, GuardianAdmin, StudentAdmin, StudentGuardianInline, StudentGuardian, Meta, StudentGuardianSerializer (+1 more)
 
 ### Community 85 - "test_setup_wizard.py"
-Cohesion: 0.23
-Nodes (10): answer(), fixture, deploy/setup_wizard.py, the server settings wizard (plain Python, loaded from…, repo(), test_dry_run_as_root_only_shows_commands(), test_first_run_writes_settings(), test_not_saving_changes_nothing(), test_running_again_keeps_secrets_and_other_settings() (+2 more)
+Cohesion: 0.15
+Nodes (9): answer(), repo(), test_dry_run_as_root_only_shows_commands(), test_first_run_writes_settings(), test_not_saving_changes_nothing(), test_running_again_keeps_secrets_and_other_settings(), test_school_answers_file_suggests_the_answers(), wizard() (+1 more)
 
 ### Community 86 - "parent_login.py"
-Cohesion: 0.14
-Nodes (19): register, UserAdmin, LoginCode, Meta, A one-time 6-digit code for a parent to sign in with their mobile number. Only…, Source, children_for_phone(), has_children() (+11 more)
+Cohesion: 0.18
+Nodes (11): LoginCode, Meta, Source, children_for_phone(), has_children(), _hash(), issue_code(), _new_code() (+3 more)
 
 ### Community 87 - "whatsapp-builder.service.ts"
-Cohesion: 0.27
-Nodes (12): createCampaign(), CampaignDraft, campaigns, FlowDraft, flows, handleCampaign(), handleFlow(), handleWhatsAppBuilderCommand() (+4 more)
+Cohesion: 0.24
+Nodes (13): createCampaign(), createCampaign(), CampaignDraft, campaigns, FlowDraft, flows, handleCampaign(), handleFlow() (+5 more)
 
 ### Community 88 - "test_captcha.py"
-Cohesion: 0.18
-Nodes (6): fixture, Pictures come back as their plain letters, so the test can 'read' them., readable(), solve(), test_application_needs_a_pass_used_once(), test_switching_it_off()
+Cohesion: 0.20
+Nodes (3): readable(), solve(), test_application_needs_a_pass_used_once()
 
 ### Community 89 - "Enrollment"
-Cohesion: 0.07
-Nodes (35): Enrollment, A student's place in a section for one session., Status, register, TransferCertificateAdmin, Meta, A school leaving / transfer certificate. Requested by the office, issued by the…, Status (+27 more)
+Cohesion: 0.05
+Nodes (30): Enrollment, Meta, Status, TransferCertificateAdmin, TransferCertificate, Meta, Status, CancelSerializer (+22 more)
 
 ### Community 90 - "chart.tsx"
-Cohesion: 0.23
-Nodes (10): ChartConfig, ChartContainer, ChartContext, ChartContextProps, ChartLegendContent, ChartTooltipContent, getPayloadConfigFromPayload(), THEMES (+2 more)
+Cohesion: 0.22
+Nodes (12): recharts@^2.15.4, ChartConfig, ChartContainer, ChartContext, ChartContextProps, ChartLegendContent, ChartStyle(), ChartTooltipContent (+4 more)
 
 ### Community 91 - "compilerOptions"
 Cohesion: 0.17
@@ -557,147 +563,155 @@ Nodes (11): compilerOptions, allowJs, baseUrl, noImplicitAny, noUnusedLocals, no
 
 ### Community 92 - "Blastup WhatsApp server (kalpintelligence/Blastup)"
 Cohesion: 0.22
-Nodes (11): mongo service (mongo:7), redis service (redis:7-alpine), whatsapp service (Blastup server), lkms-whatsapp-sender service, Baileys unofficial WhatsApp Web ban risk, Django messaging module with queue (adapter), WhatsApp opt-outs, WhatsApp safety limits (rate, quiet hours, daily cap) (+3 more)
+Nodes (8): mongo service (mongo:7), redis service (redis:7-alpine), whatsapp service (Blastup server), lkms-whatsapp-sender service, WhatsApp opt-outs, send_whatsapp --loop sender, Blastup WhatsApp server (kalpintelligence/Blastup), robots.txt disallow all
 
 ### Community 93 - "VPS deployment guide (Ubuntu 24.04)"
 Cohesion: 0.22
-Nodes (11): Private document storage, manage.py backup, lkms-backup.timer (nightly 02:30), Encrypted off-site copy (rclone crypt), manage.py restore_backup, Backup retention (daily/weekly/monthly), Read-only GitHub deploy key, Gunicorn lkms-web service (+3 more)
+Nodes (7): manage.py backup, lkms-backup.timer (nightly 02:30), manage.py restore_backup, Read-only GitHub deploy key, Gunicorn lkms-web service, Nginx web server + Let's Encrypt HTTPS, VPS deployment guide (Ubuntu 24.04)
 
 ### Community 94 - "core/models.py"
-Cohesion: 0.11
-Nodes (6): AuditLogAdmin, register, SchoolProfileAdmin, AuditLog, Append-only record of who did what to student data., test_viewing_a_student_is_audited_and_aadhaar_masked()
+Cohesion: 0.14
+Nodes (6): AuditLogAdmin, SchoolProfileAdmin, AuditLog, Meta, test_audit_entries_cannot_be_edited(), test_only_admin_can_change_school_settings()
 
 ### Community 95 - "SchoolProfileSerializer"
-Cohesion: 0.29
-Nodes (3): The school's settings. Pictures are sent as files; `remove_logo` /…, SchoolProfileSerializer, SchoolProfileView
+Cohesion: 0.21
+Nodes (3): SchoolProfileSerializer, Meta, SchoolProfileView
 
-### Community 96 - "StudentImportView"
-Cohesion: 0.20
-Nodes (7): _json_list(), APIView, Photos for students already in LKMS, named by admission number (0101.jpg).…, The browser sends the names of the photos it holds as a JSON list., Bulk import from the sample sheet. POST with commit=false checks only;…, StudentImportView, StudentPhotoImportView
+### Community 96 - "run"
+Cohesion: 0.12
+Nodes (8): attach_photos(), _create_student(), _index_of(), photos_from_zip(), prepare_photo(), run(), StudentImportView, StudentPhotoImportView
 
 ### Community 97 - "widget.js"
 Cohesion: 0.24
 Nodes (3): addMessage(), buildLeadForm(), setOpen()
 
 ### Community 98 - "conftest.py"
-Cohesion: 0.31
-Nodes (8): application_data(), client_for(), _client(), _isolated(), public(), fixture, section(), seeded()
+Cohesion: 0.13
+Nodes (11): application_data(), client_for(), _isolated(), public(), school(), section(), seeded(), marked() (+3 more)
 
 ### Community 99 - "LKMS school management system"
 Cohesion: 0.28
-Nodes (9): postgres service (postgres:16), LKMS build plan (5 phases), Session-Class-Section-Enrollment data model, Per-school isolated installation, Frontend SPA HTML shell (root + main.tsx), acharya base repository (frankmathewsajan/acharya), Django + DRF backend, LKMS school management system (+1 more)
+Nodes (7): postgres service (postgres:16), LKMS build plan (5 phases), Frontend SPA HTML shell (root + main.tsx), acharya base repository (frankmathewsajan/acharya), Django + DRF backend, LKMS school management system, React + TypeScript + Vite frontend
 
 ### Community 100 - "UPI QR payment with staff verification"
 Cohesion: 0.22
-Nodes (9): Acharya Multi-School Management System, Category-Based Fee Management, Multi-School Admission Workflow, Role-Based Dashboards, lkms-fee-reminders.timer (10:00 daily), Signed pay link (/pay/<token>), send_fee_reminders command, UPI QR payment with staff verification (+1 more)
+Nodes (8): Acharya Multi-School Management System, Category-Based Fee Management, Multi-School Admission Workflow, Role-Based Dashboards, lkms-fee-reminders.timer (10:00 daily), Signed pay link (/pay/<token>), send_fee_reminders command, Parent portal
 
 ### Community 101 - "Invoice and receipt numbering"
 Cohesion: 0.22
 Nodes (9): TC number format, Transfer certificate (TC), Concession, Fee head, Installment, Invoice and receipt numbering, Role permissions (core/permissions.py), Principal/admin dashboard (+1 more)
 
 ### Community 102 - "navigation-menu.tsx"
-Cohesion: 0.25
-Nodes (8): NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle, NavigationMenuViewport, @radix-ui/react-navigation-menu
+Cohesion: 0.24
+Nodes (9): @radix-ui/react-navigation-menu@^1.2.13, NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle, NavigationMenuViewport (+1 more)
 
-### Community 103 - "SafeModeManager"
-Cohesion: 0.17
-Nodes (9): dotenv, createSafeModeRouter(), SafeModeManager, SafeModeTier, IS_EXECUTE, localEnv, main(), Recommendation (+1 more)
+### Community 103 - "migrate-safemode.ts"
+Cohesion: 0.23
+Nodes (9): dotenv, ILog, Log, LogCategory, LogLevel, logSchema, IS_EXECUTE, localEnv (+1 more)
 
 ### Community 104 - "WhatsApp alerts"
 Cohesion: 0.29
-Nodes (8): JWT Authentication, School-wide CSV reports, Daily attendance register, Notices, Parent mobile OTP sign-in, Teacher portal (My classes), Timetable and bell times, WhatsApp alerts
+Nodes (7): JWT Authentication, School-wide CSV reports, Daily attendance register, Notices, Teacher portal (My classes), Timetable and bell times, WhatsApp alerts
 
 ### Community 105 - "Admission workflow (submitted to admitted)"
 Cohesion: 0.32
-Nodes (8): Aadhaar masking, Admission (S.R.) number, Admission workflow (submitted to admitted), Audit log, Hidden website honeypot field, Public admissions API (apply/track/documents), Bulk student import (import_students), Sample .xlsx template
+Nodes (6): Admission (S.R.) number, Admission workflow (submitted to admitted), Audit log, Public admissions API (apply/track/documents), Bulk student import (import_students), Sample .xlsx template
 
-### Community 106 - "attendance/tests.py"
-Cohesion: 0.53
-Nodes (8): payload(), school_day(), test_class_teacher_marks_and_corrects_attendance(), test_future_dates_and_old_dates_are_refused_for_teachers(), test_month_summary(), test_students_from_other_sections_are_refused(), test_subject_teacher_can_view_but_not_mark(), test_teacher_of_another_class_cannot_see_the_register()
-
-### Community 107 - "campaign.controller.ts"
-Cohesion: 0.43
-Nodes (7): createCampaign(), deleteCampaign(), getCampaign(), getCampaignLogs(), listCampaigns(), reCampaign(), getCampaignById()
+### Community 106 - "AcademicSession"
+Cohesion: 0.18
+Nodes (6): AcademicSession, Meta, check_date(), parse_date(), session_name(), show_date()
 
 ### Community 108 - "drawer.tsx"
 Cohesion: 0.22
-Nodes (7): DrawerContent, DrawerDescription, DrawerFooter(), DrawerHeader(), DrawerOverlay, DrawerTitle, vaul
+Nodes (8): vaul@^0.9.9, DrawerContent, DrawerDescription, DrawerFooter(), DrawerHeader(), DrawerOverlay, DrawerTitle, vaul
 
 ### Community 109 - "Board/school format checklist"
 Cohesion: 0.38
 Nodes (7): Board/school format checklist, Co-scholastic areas (CO_SCHOLASTIC_AREAS), Grade scale placeholder, RBSE / Shala Darpan (Rajasthan board), Exam term, Report card, Tests and marks
 
-### Community 110 - "scripts"
-Cohesion: 0.29
-Nodes (7): scripts, build, build:dev, dev, lint, preview, typecheck
-
-### Community 112 - "send_whatsapp.py"
+### Community 113 - "admission_options"
 Cohesion: 0.33
-Nodes (3): Command, BaseCommand, Deliver queued WhatsApp messages. Run it as a service on the server: python…
-
-### Community 113 - "certificates/tests.py"
-Cohesion: 0.25
-Nodes (12): request_tc(), test_date_of_birth_in_words(), test_office_can_withdraw_a_request_but_not_an_issued_tc(), test_office_requests_and_principal_issues(), test_one_tc_per_student_and_cancelling_restores_the_student(), test_teachers_and_accountants_cannot_see_tcs(), test_unpaid_fees_block_the_tc_unless_the_principal_gives_a_reason(), date_words() (+4 more)
+Nodes (3): admission_options(), my_sections(), my_timetable()
 
 ### Community 115 - "Setup wizard (deploy/setup_wizard.py)"
 Cohesion: 0.70
 Nodes (5): Answers file (school.json), manage.py setup_school, Setup wizard (deploy/setup_wizard.py), Green Valley sample CBSE school answers, Lotus Kids School answers
 
-### Community 117 - "manage.py"
-Cohesion: 0.50
-Nodes (3): main(), Django's command-line utility for administrative tasks., Run administrative tasks.
+### Community 116 - "os"
+Cohesion: 0.13
+Nodes (7): env_bool(), env_list(), chown(), create_folders(), install(), save_env(), stage_answers()
 
-### Community 118 - "messaging/admin.py"
-Cohesion: 0.67
-Nodes (3): OptOutAdmin, OutgoingMessageAdmin, register
+### Community 118 - "OptOut"
+Cohesion: 0.28
+Nodes (4): OptOutAdmin, OutgoingMessageAdmin, OptOut, Meta
 
-### Community 119 - "wa"
-Cohesion: 0.50
-Nodes (3): fixture, WhatsApp switched on, with a fake sender that records what it was asked to send., wa()
+### Community 120 - "academics/admin.py"
+Cohesion: 0.43
+Nodes (6): AcademicSessionAdmin, EnrollmentAdmin, SchoolClassAdmin, SectionAdmin, TeachingAssignmentAdmin, TimetableEntryAdmin
 
-### Community 120 - "RandomPath"
+### Community 121 - "django_apps"
+Cohesion: 0.05
+Nodes (13): AcademicsConfig, AdmissionsConfig, AssessmentsConfig, AttendanceConfig, CertificatesConfig, CoreConfig, ExamsConfig, FeesConfig (+5 more)
+
+### Community 122 - "backup_status"
+Cohesion: 0.25
+Nodes (4): status(), backup_status(), BackupStatusSerializer, _backups()
+
+### Community 123 - "assessments/tests.py"
+Cohesion: 0.48
+Nodes (5): create_test(), test_marks_above_maximum_are_refused(), test_subject_teacher_enters_and_publishes_marks(), test_teacher_cannot_create_tests_for_subjects_they_do_not_teach(), test_teachers_only_see_their_own_subjects()
+
+### Community 124 - "UpiSubmission"
 Cohesion: 0.33
-Nodes (3): RandomPath, upload_to callable that keeps only a random name and the detected extension., deconstructible
+Nodes (5): UpiSubmission, Meta, Status, submit(), _utr_taken()
+
+### Community 125 - "OutgoingMessageSerializer"
+Cohesion: 0.33
+Nodes (4): retry(), OutgoingMessageSerializer, Meta, OutgoingMessageViewSet
+
+### Community 126 - "input-otp.tsx"
+Cohesion: 0.29
+Nodes (6): input-otp@^1.4.2, InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, input-otp
+
+### Community 127 - "SafeModeTier"
+Cohesion: 0.38
+Nodes (5): defaultState(), PhoneState, todayUtc(), SafeModeTier, Recommendation
+
+### Community 128 - "InvoiceListSerializer"
+Cohesion: 0.40
+Nodes (3): InvoiceListSerializer, Meta, DefaultersView
+
+### Community 129 - ".periods"
+Cohesion: 0.50
+Nodes (3): bell_times(), check_time(), parse_time()
 
 ### Community 134 - "Lotus Kids School Fee UPI QR Code (example)"
 Cohesion: 1.00
 Nodes (3): Lotus Kids School Fee UPI QR Code (example), Lotus Kids Education Society (UPI merchant), UPI Scan & Pay Fee Payment
 
-### Community 137 - "0004_school_branding_and_payments.py"
-Cohesion: 0.50
-Nodes (3): carry_over(), Migration, Installs made before this version: keep the board and the UPI account from…
-
-### Community 139 - "sheet.tsx"
-Cohesion: 0.25
-Nodes (8): SheetContent, SheetContentProps, SheetDescription, SheetFooter(), SheetHeader(), SheetOverlay, SheetTitle, sheetVariants
-
 ### Community 165 - "scripts"
 Cohesion: 0.25
 Nodes (8): scripts, build, dev, format, lint, seed, start, test
 
-### Community 167 - "contact.controller.ts"
-Cohesion: 0.52
-Nodes (6): deleteContact(), getContacts(), getGroups(), importContacts(), updateContact(), updateContactGroups()
-
 ## Knowledge Gaps
-- **532 isolated node(s):** `Migration`, `Migration`, `Migration`, `Migration`, `Status` (+527 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1151 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **23 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **16 isolated node(s):** `lkms-backend`, `Role-Based Dashboards`, `seed_lkms_defaults placeholder data`, `TC number format`, `Concession` (+11 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1051 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **56 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `SchoolProfile` connect `SchoolProfile` to `exams/views.py`, `academics/models.py`, `django_db`, `setup_school.py`, `users/views.py`, `Invoice`, `bulk_import.py`, `AdmissionApplication`, `fees/views.py`, `core/views.py`, `fees/services.py`, `Student`, `has_capability`, `templates.py`, `test_setup_school.py`, `seo.py`, `captcha.py`, `test_captcha.py`, `core/models.py`, `SchoolProfileSerializer`, `RandomPath`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
-- **Why does `Student` connect `Student` to `conftest.py`, `exams/views.py`, `has_capability`, `SchoolProfile`, `academics/models.py`, `setup_school.py`, `admissions/tests.py`, `certificates/tests.py`, `parent_login.py`, `core/models.py`, `RandomPath`, `Enrollment`, `Invoice`, `bulk_import.py`, `AdmissionApplication`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
-- **Why does `WhatsApp alerts` connect `WhatsApp alerts` to `templates.py`, `UPI QR payment with staff verification`, `Invoice and receipt numbering`, `LKMS school management system`, `Board/school format checklist`, `Blastup WhatsApp server (kalpintelligence/Blastup)`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
-- **Are the 40 inferred relationships involving `SchoolProfile` (e.g. with `AdmissionApplication` and `admit()`) actually correct?**
-  _`SchoolProfile` has 40 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 28 inferred relationships involving `Enrollment` (e.g. with `EnrollmentSerializer` and `my_sections()`) actually correct?**
-  _`Enrollment` has 28 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Migration`, `Migration`, `Migration` to the rest of the system?**
-  _532 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `react` connect `react` to `lib/types.ts`, `cn`, `App.tsx`, `class-variance-authority`, `frontend/package.json`, `utils.ts`, `labels.ts`, `Button`, `ErrorNote`, `Setup.tsx`, `toast.tsx`, `form.tsx`, `lucide-react`, `pagination.tsx`, `HeroScene.tsx`, `command.tsx`, `api.ts`, `carousel.tsx`, `chart.tsx`, `navigation-menu.tsx`, `drawer.tsx`, `input-otp.tsx`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **What connects `lkms-backend`, `Role-Based Dashboards`, `seed_lkms_defaults placeholder data` to the rest of the system?**
+  _16 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `lib/types.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.04283447911158118 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.04375951293759513 - nodes in this community are weakly interconnected._
+- **Should `whatsapp.service.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.06570048309178744 - nodes in this community are weakly interconnected._
+- **Should `exams/views.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.05683060109289618 - nodes in this community are weakly interconnected._
+- **Should `cn` be split into smaller, more focused modules?**
+  _Cohesion score 0.03838383838383838 - nodes in this community are weakly interconnected._
+- **Should `App.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.0679563492063492 - nodes in this community are weakly interconnected._
