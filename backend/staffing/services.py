@@ -71,6 +71,11 @@ def drop_stale_cover(day):
     cover.filter(substitute_id__in=[s for s, status in away.items() if status != Status.HALF_DAY]).delete()
 
 
+def drop_stale_cover_between(start, end):
+    for day in set(Substitution.objects.filter(date__range=(start, end)).values_list("date", flat=True)):
+        drop_stale_cover(day)
+
+
 # ── Leave ────────────────────────────────────────────────────────────────
 
 def session_for(day):
@@ -141,6 +146,7 @@ def decide(request, leave, approve, note):
         StaffAttendance.objects.filter(
             staff=leave.staff, date__range=(leave.start_date, leave.end_date), status=Status.ABSENT
         ).update(status=leave_status(leave), updated_at=timezone.now())
+        drop_stale_cover_between(leave.start_date, leave.end_date)
     audit.record(request, f"leave.{leave.status}", leave)
     return leave
 
@@ -160,10 +166,7 @@ def cancel(request, leave):
         staff=leave.staff, date__range=(max(leave.start_date, timezone.localdate()), leave.end_date),
         status__in=[Status.LEAVE, Status.HALF_DAY],
     ).delete()
-    for day in Substitution.objects.filter(
-        absent=leave.staff, date__range=(leave.start_date, leave.end_date)
-    ).values_list("date", flat=True).distinct():
-        drop_stale_cover(day)
+    drop_stale_cover_between(leave.start_date, leave.end_date)
     audit.record(request, "leave.cancelled", leave)
     return leave
 

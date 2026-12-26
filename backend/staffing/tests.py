@@ -227,3 +227,13 @@ def test_school_holidays_are_not_leave_or_register_days(school, office, next_wee
     CalendarEntry.objects.create(title="Local holiday", kind="holiday", start_date=today, end_date=today)
     body = {"date": today.isoformat(), "records": [{"staff": member(school["class_teacher"]).pk, "status": "present"}]}
     assert office.post(f"{API}/register/", body, format="json").status_code == 400
+
+
+def test_approving_the_substitutes_own_leave_frees_the_period(school, office, principal, today, timetable):
+    StaffAttendance.objects.create(staff=member(school["class_teacher"]), date=today, status="absent")
+    body = {"date": today.isoformat(), "section": school["section"].pk, "period": timetable.pk,
+            "substitute": member(school["maths_teacher"]).pk}
+    assert office.post(f"{API}/substitutes/", body, format="json").status_code == 200
+    leave = apply(as_user(school["maths_teacher"]), today).data
+    principal.post(f"{API}/leave/{leave['id']}/decide/", {"approve": True}, format="json")
+    assert not Substitution.objects.exists()

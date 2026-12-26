@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { MySection, TimetableEntry } from "@/lib/types";
+import { MyCovers } from "@/pages/staff/team/MyCovers";
 
 export default function MyClasses() {
   const { can } = useAuth();
@@ -18,6 +19,7 @@ export default function MyClasses() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">My classes</h1>
       <ErrorNote error={sections.error} />
+      <MyCovers />
       {sections.data?.length === 0 && (
         <p className="rounded-lg border bg-background p-6 text-muted-foreground">
           You have no classes this session yet. The principal assigns class teachers and subjects under School setup.
