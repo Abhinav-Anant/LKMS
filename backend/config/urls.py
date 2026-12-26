@@ -26,6 +26,7 @@ urlpatterns = [
     path("api/v1/exams/", include("exams.urls")),
     path("api/v1/certificates/", include("certificates.urls")),
     path("api/v1/staff/", include("staffing.urls")),
+    path("api/v1/calendar/", include("schoolcalendar.urls")),
     path("api/v1/backups/", include("core.backup_urls")),
     path("robots.txt", seo.robots),
     path("sitemap.xml", seo.sitemap),

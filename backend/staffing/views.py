@@ -14,9 +14,9 @@ from rest_framework.views import APIView
 from attendance.views import parse_month
 from core import audit
 from core.permissions import Can, ReadOrManage, has_capability
+from schoolcalendar.services import is_working_day
 
 from . import serializers, services
-from .days import is_working_day
 from .models import LeaveRequest, LeaveType, StaffAttendance, StaffMember, Substitution
 
 
@@ -85,7 +85,8 @@ class RegisterView(APIView):
             })
         return {
             "date": day, "marked": bool(records), "rows": rows,
-            "can_edit": is_working_day(day) and day <= timezone.localdate(), "working_day": is_working_day(day),
+            "can_edit": is_working_day(day, staff=True) and day <= timezone.localdate(),
+            "working_day": is_working_day(day, staff=True),
         }
 
 

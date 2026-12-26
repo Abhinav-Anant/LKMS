@@ -212,3 +212,18 @@ def test_cancelling_leave_after_cover_removes_the_substitute(school, office, pri
     assert principal.post(f"{API}/leave/{leave['id']}/cancel/").status_code == 200
     assert not Substitution.objects.exists()
     assert LeaveRequest.objects.get().status == "cancelled"
+
+
+def test_school_holidays_are_not_leave_or_register_days(school, office, next_week, today):
+    from schoolcalendar.models import CalendarEntry
+
+    CalendarEntry.objects.create(title="Diwali", kind="holiday", start_date=next_week, end_date=next_week)
+    CalendarEntry.objects.create(title="Summer break", kind="holiday", start_date=next_week + timedelta(days=1),
+                                 end_date=next_week + timedelta(days=1), students_only=True)
+    teacher = as_user(school["class_teacher"])
+    response = apply(teacher, next_week, next_week + timedelta(days=2))
+    assert response.status_code == 201 and response.data["days"] == 2  # staff still work on a students-only holiday
+
+    CalendarEntry.objects.create(title="Local holiday", kind="holiday", start_date=today, end_date=today)
+    body = {"date": today.isoformat(), "records": [{"staff": member(school["class_teacher"]).pk, "status": "present"}]}
+    assert office.post(f"{API}/register/", body, format="json").status_code == 400

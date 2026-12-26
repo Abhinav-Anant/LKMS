@@ -8,8 +8,8 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from academics.models import AcademicSession, TimetableEntry
 from core import audit
 from core.permissions import has_capability
+from schoolcalendar.services import is_working_day, working_days
 
-from .days import is_working_day, working_days
 from .models import LeaveRequest, LeaveType, StaffAttendance, StaffMember, Substitution
 
 Status = StaffAttendance.Status
@@ -20,13 +20,13 @@ TEACHING_ROLES = {"teacher", "principal", "admin"}
 def check_register_date(day):
     if day > timezone.localdate():
         raise ValidationError({"date": "Attendance cannot be marked for a future date."})
-    if not is_working_day(day):
+    if not is_working_day(day, staff=True):
         raise ValidationError({"date": "This is not a school day."})
 
 
 def approved_leave(day):
     """{staff_id: approved request} covering `day`."""
-    if not is_working_day(day):
+    if not is_working_day(day, staff=True):
         return {}
     qs = LeaveRequest.objects.filter(status=LeaveRequest.Status.APPROVED, start_date__lte=day, end_date__gte=day)
     return {r.staff_id: r for r in qs.select_related("leave_type")}
@@ -106,7 +106,7 @@ def apply_for_leave(request, member, leave_type, start_date, end_date, half_day,
         raise ValidationError({"start_date": "Choose dates inside one school session."})
     if half_day and start_date != end_date:
         raise ValidationError({"half_day": "A half day must start and end on the same date."})
-    days = working_days(start_date, end_date)
+    days = working_days(start_date, end_date, staff=True)
     if not days:
         raise ValidationError({"start_date": "There is no school day in these dates."})
     if LeaveRequest.objects.filter(
@@ -171,7 +171,7 @@ def cancel(request, leave):
 # ── Substitutes ──────────────────────────────────────────────────────────
 
 def entries_on(day):
-    """The current session's timetable for that weekday."""
+    """The current session's timetable for that weekday. No classes on a students' holiday."""
     if not is_working_day(day):
         return TimetableEntry.objects.none()
     return TimetableEntry.objects.filter(

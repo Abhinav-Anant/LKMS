@@ -7,6 +7,7 @@ from academics.scope import can_take_attendance, sees_all
 from core import audit
 from core.notify import notify
 from staffing.services import stands_in_for_class_teacher
+from schoolcalendar.services import SUNDAY, holiday_on
 from students.models import Student
 
 from .models import AttendanceRecord
@@ -44,8 +45,11 @@ def check_date(section, day):
         raise ValidationError({"date": "Attendance cannot be marked for a future date."})
     if not (section.session.start_date <= day <= section.session.end_date):
         raise ValidationError({"date": "Date is outside this section's session."})
-    if day.weekday() == 6:
+    if day.weekday() == SUNDAY:
         raise ValidationError({"date": "Sunday is not a school day."})
+    holiday = holiday_on(day)
+    if holiday:
+        raise ValidationError({"date": f"{holiday.title} is a holiday, so there is no attendance."})
 
 
 @transaction.atomic
