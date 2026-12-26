@@ -120,7 +120,7 @@ class InvoiceViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.
 
     @extend_schema(request=GenerateInvoicesSerializer, responses=inline_serializer("GenerateResult", {
         "created": serializers.IntegerField(), "skipped_existing": serializers.IntegerField(),
-        "skipped_no_fees": serializers.IntegerField(),
+        "skipped_no_fees": serializers.IntegerField(), "skipped_rte": serializers.IntegerField(),
     }))
     @action(detail=False, methods=["post"], permission_classes=[Can("fees.manage")])
     def generate(self, request):

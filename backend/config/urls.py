@@ -25,6 +25,8 @@ urlpatterns = [
     path("api/v1/whatsapp/", include("messaging.urls")),
     path("api/v1/exams/", include("exams.urls")),
     path("api/v1/certificates/", include("certificates.urls")),
+    path("api/v1/rte/", include("rte.urls")),
+    path("api/v1/udise/", include("udise.urls")),
     path("api/v1/backups/", include("core.backup_urls")),
     path("robots.txt", seo.robots),
     path("sitemap.xml", seo.sitemap),

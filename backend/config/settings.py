@@ -67,6 +67,8 @@ INSTALLED_APPS = [
     "messaging",
     "exams",
     "certificates",
+    "rte",
+    "udise",
 ]
 
 MIDDLEWARE = [
