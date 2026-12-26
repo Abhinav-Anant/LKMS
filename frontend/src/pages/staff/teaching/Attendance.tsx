@@ -56,7 +56,7 @@ function DayRegister({ sectionId, date, onDate }: { sectionId: string; date: str
   const [marks, setMarks] = useState<Record<number, AttendanceStatus | null>>({});
 
   useEffect(() => {
-    if (sheet.data) setMarks(Object.fromEntries(sheet.data.rows.map((r) => [r.student, r.status])));
+    if (sheet.data) setMarks(Object.fromEntries(sheet.data.rows.map((r) => [r.student, r.status ?? (r.on_approved_leave ? "leave" : null)])));
   }, [sheet.data]);
 
   const save = useMutation({
@@ -109,6 +109,7 @@ function DayRegister({ sectionId, date, onDate }: { sectionId: string; date: str
             <div>
               <span className="mr-2 inline-block w-8 text-muted-foreground">{r.roll_number ?? "–"}</span>
               <span className="font-medium">{r.name}</span>
+              {r.on_approved_leave && <span className="ml-2 text-xs text-muted-foreground">Leave approved</span>}
             </div>
             <fieldset className="flex gap-1" disabled={!editable}>
               <legend className="sr-only">{r.name}</legend>

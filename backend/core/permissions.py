@@ -26,6 +26,7 @@ CAPABILITIES = {
     "notices.post": {"admin", "principal", "office", "teacher"},
     "notices.manage": {"admin", "principal", "office"},
     "users.manage": {"admin", "principal"},
+    "homework.post": {"admin", "principal", "teacher"},
     "calendar.manage": {"admin", "principal", "office"},
     "reports.view": {"admin", "principal"},
     # Phase 4: WhatsApp

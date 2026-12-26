@@ -11,6 +11,10 @@ urlpatterns = [
     path("children/<int:pk>/timetable/", views.child_timetable, name="parent-child-timetable"),
     path("children/<int:pk>/report-cards/", views.child_report_cards, name="parent-child-report-cards"),
     path("children/<int:pk>/report-cards/<int:term_id>/", views.child_report_card, name="parent-child-report-card"),
+    path("children/<int:pk>/homework/", views.child_homework, name="parent-child-homework"),
+    path("children/<int:pk>/leave/", views.child_leave, name="parent-child-leave"),
+    path("children/<int:pk>/leave/<int:leave_id>/cancel/", views.child_leave_cancel, name="parent-child-leave-cancel"),
+    path("calendar/", views.school_calendar, name="parent-calendar"),
     path("notices/", views.notices, name="parent-notices"),
     path("whatsapp/", views.whatsapp_alerts, name="parent-whatsapp"),
 ]

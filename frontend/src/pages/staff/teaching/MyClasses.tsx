@@ -40,6 +40,9 @@ export default function MyClasses() {
                   <Link to={`/staff/classes/${s.id}/attendance`}>Attendance</Link>
                 </Button>
               )}
+              <Button asChild size="sm" variant="outline">
+                <Link to={`/staff/classes/${s.id}/homework`}>Homework</Link>
+              </Button>
               {can("marks.view") && (
                 <Button asChild size="sm" variant="outline">
                   <Link to={`/staff/classes/${s.id}/marks`}>Tests and marks</Link>

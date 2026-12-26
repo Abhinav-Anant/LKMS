@@ -26,6 +26,7 @@ export function ParentLayout() {
             <nav aria-label="Parent" className="flex gap-1">
               <NavLink to="/parent" end className={navClass}>My children</NavLink>
               <NavLink to="/parent/notices" className={navClass}>Notices</NavLink>
+              <NavLink to="/parent/calendar" className={navClass}>Holidays</NavLink>
             </nav>
           </div>
           <Button variant="outline" size="sm" onClick={() => void signOut()}>

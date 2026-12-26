@@ -3,6 +3,8 @@ from collections import Counter
 from datetime import date
 
 from drf_spectacular.utils import OpenApiParameter, extend_schema
+from rest_framework import viewsets
+from rest_framework.decorators import action
 from rest_framework.exceptions import NotFound, PermissionDenied, ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -12,9 +14,16 @@ from academics.models import Section
 from academics.scope import sees_all, teacher_sections
 from core.permissions import Can, has_capability
 
-from . import services
-from .models import AttendanceRecord
-from .serializers import AttendanceMarkSerializer, MonthSummaryRowSerializer, SheetQuerySerializer, SheetSerializer
+from . import leave, services
+from .models import AttendanceRecord, LeaveRequest
+from .serializers import (
+    AttendanceMarkSerializer,
+    LeaveDecisionSerializer,
+    MonthSummaryRowSerializer,
+    SheetQuerySerializer,
+    SheetSerializer,
+    StaffLeaveRequestSerializer,
+)
 
 
 def visible_section(user, section_id):
@@ -65,12 +74,14 @@ class SheetView(APIView):
     def sheet(user, section, day):
         records = {r.student_id: r for r in AttendanceRecord.objects.filter(section=section, date=day).select_related("marked_by")}
         rows = []
+        on_leave = leave.students_on_leave(day)
         for e in services.roster(section):
             r = records.get(e.student_id)
             rows.append({
                 "student": e.student_id, "roll_number": e.roll_number, "name": e.student.full_name,
                 "admission_number": e.student.admission_number,
                 "status": r.status if r else None, "note": r.note if r else "",
+                "on_approved_leave": e.student_id in on_leave,
             })
         marker = next((r.marked_by for r in records.values() if r.marked_by), None)
         return SheetSerializer({
@@ -109,3 +120,25 @@ class MonthSummaryView(APIView):
                 "marked_days": marked, "percentage": round(100 * present / marked, 1) if marked else None,
             })
         return Response(MonthSummaryRowSerializer(rows, many=True).data)
+
+
+class LeaveViewSet(viewsets.ReadOnlyModelViewSet):
+    """Parents' leave requests. Class teachers decide for their class, admin and principal for any."""
+
+    serializer_class = StaffLeaveRequestSerializer
+    permission_classes = [IsAuthenticated, Can("attendance.view")]
+    filterset_fields = ["status"]
+    queryset = LeaveRequest.objects.none()
+
+    def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return LeaveRequest.objects.none()
+        return leave.visible_to(self.request.user)
+
+    @extend_schema(request=LeaveDecisionSerializer, responses=StaffLeaveRequestSerializer)
+    @action(detail=True, methods=["post"])
+    def decide(self, request, pk=None):
+        data = LeaveDecisionSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        decided = leave.decide(request, self.get_object(), **data.validated_data)
+        return Response(self.get_serializer(decided).data)

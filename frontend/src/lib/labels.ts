@@ -130,6 +130,8 @@ export const WHATSAPP_EVENT_LABELS: Record<string, string> = {
   "admission.status_changed": "Application status",
   "attendance.absent": "Absent today",
   "notice.published": "Notice",
+  "homework.posted": "Homework",
+  "leave.decided": "Leave request",
   "report_card.published": "Report card ready",
   "tc.issued": "TC issued",
 };
