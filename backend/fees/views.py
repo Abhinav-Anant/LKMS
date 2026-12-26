@@ -21,7 +21,7 @@ from core.models import SchoolProfile
 from core.permissions import Can, ReadOrManage
 from core.storage import private_file_response, validate_upload
 
-from . import services, upi
+from . import late, services, upi
 from .models import Concession, FeeAmount, FeeHead, Installment, Invoice, Payment, UpiSubmission
 from .receipts import receipt_pdf
 from .serializers import (
@@ -148,6 +148,15 @@ class InvoiceViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.
         serializer.is_valid(raise_exception=True)
         with as_api_errors():
             services.cancel_invoice(request, self.get_object(), serializer.validated_data["reason"])
+        return Response(InvoiceDetailSerializer(self.get_queryset().get(pk=pk)).data)
+
+    @extend_schema(request=ReasonSerializer, responses=InvoiceDetailSerializer)
+    @action(detail=True, methods=["post"], url_path="waive-late-fee", permission_classes=[Can("fees.approve")])
+    def waive_late_fee(self, request, pk=None):
+        serializer = ReasonSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        with as_api_errors():
+            late.waive(request, self.get_object(), serializer.validated_data["reason"])
         return Response(InvoiceDetailSerializer(self.get_queryset().get(pk=pk)).data)
 
     @extend_schema(request=None, responses=inline_serializer("PayLink", {"url": serializers.URLField()}))

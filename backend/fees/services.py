@@ -8,9 +8,10 @@ from django.utils import timezone
 
 from academics.models import Enrollment
 from core import audit
-from core.models import Counter
+from core.models import Counter, SchoolProfile
 from core.notify import notify
 
+from . import late
 from .models import Concession, FeeAmount, Invoice, InvoiceLine, Payment
 
 ZERO = Decimal("0")
@@ -56,7 +57,7 @@ def apply_concessions(invoice):
     """Recalculate an open invoice's concessions; the net amount never drops below what was already paid."""
     lines = list(invoice.lines.select_related("fee_head"))
     offs = concession_for_lines([(line.fee_head, line.amount) for line in lines], approved_concessions(invoice.student, invoice.session))
-    room = invoice.gross_amount - invoice.amount_paid
+    room = invoice.gross_amount + invoice.late_fee - invoice.amount_paid
     for line, off in zip(lines, offs):
         off = max(min(off, room), ZERO)
         room -= off
@@ -192,6 +193,15 @@ def cancel_invoice(request, invoice, reason):
 
 # ----- payments -----
 
+def _charge_late_fee_as_of(invoice, amount, paid_on):
+    """Money entered after the day it was paid is charged the late fee of that day, not of today."""
+    if not invoice.late_fee or paid_on >= timezone.localdate():
+        return
+    then = late.fee_for(SchoolProfile.get(), invoice.due_date, paid_on)
+    if then < invoice.late_fee and amount <= invoice.balance - (invoice.late_fee - then):
+        invoice.late_fee = then
+
+
 @transaction.atomic
 def record_payment(request, invoice, *, amount, mode, paid_on=None, reference=""):
     """Record money received against an invoice and issue a receipt number."""
@@ -201,18 +211,20 @@ def record_payment(request, invoice, *, amount, mode, paid_on=None, reference=""
         raise ValidationError({"amount": "Amount must be more than zero."})
     if invoice.status == Invoice.Status.CANCELLED:
         raise ValidationError("This invoice is cancelled.")
+    paid_on = paid_on or timezone.localdate()
+    _charge_late_fee_as_of(invoice, amount, paid_on)
     balance = invoice.balance
     if amount > balance:
         raise ValidationError({"amount": f"Amount is more than the balance of Rs {balance}."})
 
     payment = Payment.objects.create(
         receipt_number=next_number("RCT", invoice.session), invoice=invoice, amount=amount, mode=mode,
-        reference=reference, paid_on=paid_on or timezone.localdate(),
+        reference=reference, paid_on=paid_on,
         received_by=request.user if request is not None and request.user.is_authenticated else None,
     )
     invoice.amount_paid += amount
     invoice.refresh_status()
-    invoice.save(update_fields=["amount_paid", "status", "updated_at"])
+    invoice.save(update_fields=["amount_paid", "late_fee", "status", "updated_at"])
     audit.record(request, "fees.payment_recorded", payment, invoice=invoice.number, amount=str(amount), mode=mode)
     notify("fee.payment_received", student=invoice.student, amount=amount, receipt=payment.receipt_number)
     return payment

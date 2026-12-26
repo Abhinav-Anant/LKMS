@@ -83,6 +83,8 @@ def receipt_pdf(payment) -> bytes:
         pdf.drawRightString(right, y, _rupees(value))
         y -= 5.5 * mm
 
+    if invoice.late_fee:
+        total("Late fee", invoice.late_fee)
     total("Invoice total", invoice.net_amount)
     total("Received now", payment.amount, bold=True)
     total("Balance after all payments", invoice.balance)

@@ -59,8 +59,8 @@ def dashboard(request):
     )
 
     invoices = Invoice.objects.filter(session=session).exclude(status=Invoice.Status.CANCELLED)
-    totals = invoices.aggregate(gross=Sum("gross_amount"), concession=Sum("concession_amount"), paid=Sum("amount_paid"))
-    billed = (totals["gross"] or Decimal("0")) - (totals["concession"] or Decimal("0"))
+    totals = invoices.aggregate(gross=Sum("gross_amount"), concession=Sum("concession_amount"), late=Sum("late_fee"), paid=Sum("amount_paid"))
+    billed = (totals["gross"] or Decimal("0")) - (totals["concession"] or Decimal("0")) + (totals["late"] or Decimal("0"))
     paid = totals["paid"] or Decimal("0")
     month_collected = Payment.objects.filter(
         status=Payment.Status.COMPLETED, paid_on__year=today.year, paid_on__month=today.month

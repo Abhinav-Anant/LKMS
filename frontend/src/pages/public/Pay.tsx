@@ -66,6 +66,7 @@ function InvoiceTable({ invoice }: { invoice: PublicInvoice }) {
           {Number(invoice.amount_paid) > 0 && (
             <tr className="border-t"><th scope="row" className="py-1 text-left font-normal">Already paid</th><td className="py-1 text-right tabular-nums">− {formatMoney(invoice.amount_paid)}</td></tr>
           )}
+          {Number(invoice.late_fee) > 0 && <tr className="border-t"><th scope="row" className="py-1 text-left font-normal">Late fee</th><td className="py-1 text-right tabular-nums">{formatMoney(invoice.late_fee)}</td></tr>}
           <tr className="border-t text-base font-semibold"><th scope="row" className="py-2 text-left">Balance</th><td className="py-2 text-right tabular-nums">{formatMoney(invoice.balance)}</td></tr>
         </tbody>
       </table>

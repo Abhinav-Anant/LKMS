@@ -123,6 +123,8 @@ export const WEEKDAYS: [number, string][] = [
 export const WHATSAPP_EVENT_LABELS: Record<string, string> = {
   parent_login_code: "Parent sign-in code",
   "fee.reminder": "Fee reminder",
+  "message.custom": "Message to one parent",
+  "message.broadcast": "Class or school message",
   "fee.payment_received": "Payment received",
   "fee.upi_submitted": "UPI details received",
   "fee.upi_rejected": "UPI payment not matched",

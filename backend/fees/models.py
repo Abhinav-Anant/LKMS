@@ -120,6 +120,8 @@ class Invoice(models.Model):
     amount_paid = models.DecimalField(**MONEY, default=Decimal("0"))
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.UNPAID, db_index=True)
     cancel_reason = models.CharField(max_length=200, blank=True)
+    late_fee = models.DecimalField(**MONEY, default=Decimal("0"))
+    late_fee_waived = models.BooleanField(default=False)
     last_reminder_at = models.DateTimeField(null=True, blank=True)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
     created_at = models.DateTimeField(auto_now_add=True)
@@ -140,7 +142,7 @@ class Invoice(models.Model):
 
     @property
     def net_amount(self):
-        return self.gross_amount - self.concession_amount
+        return self.gross_amount - self.concession_amount + self.late_fee
 
     @property
     def balance(self):

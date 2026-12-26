@@ -2,6 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 
+import { MessageParents } from "@/components/MessageParents";
 import { OneTimeSecret } from "@/components/OneTimeSecret";
 import { ErrorNote } from "@/components/Panel";
 import { Button } from "@/components/ui/button";
@@ -103,6 +104,12 @@ export default function StudentDetail() {
           ))}
         </div>
       </Panel>
+
+      {can("messaging.send_student") && (
+        <Panel title="WhatsApp message to the parent">
+          <MessageParents key={s.id} to={{ audience: "student", student: s.id }} />
+        </Panel>
+      )}
 
       <Panel title="Details">
         <Rows
