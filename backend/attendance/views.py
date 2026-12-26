@@ -11,18 +11,21 @@ from rest_framework.views import APIView
 from academics.models import Section
 from academics.scope import sees_all, teacher_sections
 from core.permissions import Can, has_capability
+from staffing.services import stands_in_for_class_teacher
 
 from . import services
 from .models import AttendanceRecord
 from .serializers import AttendanceMarkSerializer, MonthSummaryRowSerializer, SheetQuerySerializer, SheetSerializer
 
 
-def visible_section(user, section_id):
+def visible_section(user, section_id, day=None):
     try:
         section = Section.objects.select_related("school_class", "session").get(pk=section_id)
     except Section.DoesNotExist:
         raise NotFound("Section not found.")
     if sees_all(user) or user.role == "office":
+        return section
+    if day and stands_in_for_class_teacher(user, section, day):
         return section
     if not teacher_sections(user, section.session).filter(pk=section.pk).exists():
         raise PermissionDenied("You do not teach this section.")
@@ -46,8 +49,8 @@ class SheetView(APIView):
     def get(self, request):
         query = SheetQuerySerializer(data=request.query_params)
         query.is_valid(raise_exception=True)
-        section = visible_section(request.user, query.validated_data["section"])
         day = query.validated_data["date"]
+        section = visible_section(request.user, query.validated_data["section"], day)
         return Response(self.sheet(request.user, section, day))
 
     @extend_schema(request=AttendanceMarkSerializer, responses=SheetSerializer)
@@ -56,8 +59,8 @@ class SheetView(APIView):
             raise PermissionDenied("You may not mark attendance.")
         data = AttendanceMarkSerializer(data=request.data)
         data.is_valid(raise_exception=True)
-        section = visible_section(request.user, data.validated_data["section"])
         day = data.validated_data["date"]
+        section = visible_section(request.user, data.validated_data["section"], day)
         services.mark(request, section, day, data.validated_data["records"])
         return Response(self.sheet(request.user, section, day))
 

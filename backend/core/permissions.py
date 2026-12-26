@@ -35,6 +35,11 @@ CAPABILITIES = {
     "tc.request": {"admin", "principal", "office"},
     "tc.issue": {"admin", "principal"},
     "backups.view": {"admin", "principal"},
+    # Staff attendance, leave and substitute cover. Everyone on the staff applies for their own leave.
+    "leave.apply": {"admin", "principal", "office", "accountant", "teacher"},
+    "leave.approve": {"admin", "principal"},
+    "staff_attendance.manage": {"admin", "principal", "office"},
+    "substitutes.manage": {"admin", "principal", "office"},
 }
 
 

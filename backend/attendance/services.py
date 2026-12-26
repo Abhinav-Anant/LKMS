@@ -6,6 +6,7 @@ from academics.models import Enrollment
 from academics.scope import can_take_attendance, sees_all
 from core import audit
 from core.notify import notify
+from staffing.services import stands_in_for_class_teacher
 from students.models import Student
 
 from .models import AttendanceRecord
@@ -23,8 +24,13 @@ def roster(section):
     )
 
 
+def may_mark(user, section, day):
+    """The class teacher, admin or principal, or the substitute standing in for an absent class teacher."""
+    return can_take_attendance(user, section) or stands_in_for_class_teacher(user, section, day)
+
+
 def can_edit(user, section, day):
-    if not can_take_attendance(user, section):
+    if not may_mark(user, section, day):
         return False
     today = timezone.localdate()
     if day > today or not (section.session.start_date <= day <= section.session.end_date):
@@ -45,7 +51,7 @@ def check_date(section, day):
 @transaction.atomic
 def mark(request, section, day, rows):
     check_date(section, day)
-    if not can_take_attendance(request.user, section):
+    if not may_mark(request.user, section, day):
         raise PermissionDenied("Only the class teacher can mark attendance for this section.")
     if not can_edit(request.user, section, day):
         raise PermissionDenied(f"Attendance older than {TEACHER_EDIT_DAYS} days can only be changed by the principal.")
