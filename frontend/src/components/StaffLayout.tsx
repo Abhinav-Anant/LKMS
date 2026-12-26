@@ -48,6 +48,16 @@ export function StaffLayout() {
                     Staff leave
                   </NavLink>
                 )}
+                {can("academics.view") && (
+                  <NavLink to="/staff/calendar" className={navClass}>
+                    Calendar
+                  </NavLink>
+                )}
+                {can("attendance.view") && (
+                  <NavLink to="/staff/student-leave" className={navClass}>
+                    Student leave
+                  </NavLink>
+                )}
                 {can("marks.view") && (
                   <NavLink to="/staff/exams" className={navClass}>
                     Exams

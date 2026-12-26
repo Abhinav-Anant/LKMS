@@ -14,10 +14,12 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.response import Response
 
-from academics.models import TimetableEntry
+from academics.models import AcademicSession, TimetableEntry
 from academics.serializers import TimetableEntrySerializer
 from assessments.models import Mark
-from attendance.models import AttendanceRecord
+from attendance import leave
+from attendance.models import AttendanceRecord, LeaveRequest
+from attendance.serializers import LeaveRequestSerializer
 from core import audit
 from exams import report as exam_report
 from exams.models import ExamTerm
@@ -26,10 +28,14 @@ from exams.views import PDF, pdf_download
 from fees import upi
 from fees.models import Invoice, Payment
 from fees.views import pdf_response
+from homework.serializers import ParentHomeworkSerializer
+from homework.views import parent_homework
 from messaging.models import OptOut
 from messaging.serializers import AlertsPreferenceSerializer
 from notices.serializers import ParentNoticeSerializer
 from notices.views import parent_notices
+from schoolcalendar.models import CalendarEntry
+from schoolcalendar.serializers import CalendarEntrySerializer
 from users.parent_login import children_for_phone
 
 from .serializers import (
@@ -211,3 +217,47 @@ def whatsapp_alerts(request):
             opt_out = OptOut.objects.create(phone=phone, note="Turned off by the parent in the portal", created_by=request.user)
             audit.record(request, "whatsapp.opted_out", opt_out)
     return Response({"whatsapp_alerts": not OptOut.objects.filter(phone=phone).exists()})
+
+
+@extend_schema(responses=ParentHomeworkSerializer(many=True))
+@api_view(["GET"])
+@permission_classes(PARENT)
+def child_homework(request, pk):
+    e = my_child(request.user, pk).current_enrollment()
+    return Response(ParentHomeworkSerializer(parent_homework(e.section) if e else [], many=True).data)
+
+
+@extend_schema(methods=["GET"], responses=LeaveRequestSerializer(many=True))
+@extend_schema(methods=["POST"], request=LeaveRequestSerializer, responses=LeaveRequestSerializer)
+@api_view(["GET", "POST"])
+@permission_classes(PARENT)
+def child_leave(request, pk):
+    child = my_child(request.user, pk)
+    if request.method == "GET":
+        return Response(LeaveRequestSerializer(LeaveRequest.objects.filter(student=child)[:50], many=True).data)
+    data = LeaveRequestSerializer(data=request.data)
+    data.is_valid(raise_exception=True)
+    d = data.validated_data
+    made = leave.request_leave(request, child, d["start_date"], d["end_date"], d["reason"])
+    return Response(LeaveRequestSerializer(made).data, status=201)
+
+
+@extend_schema(request=None, responses=LeaveRequestSerializer)
+@api_view(["POST"])
+@permission_classes(PARENT)
+def child_leave_cancel(request, pk, leave_id):
+    child = my_child(request.user, pk)
+    item = get_object_or_404(LeaveRequest, pk=leave_id, student=child)
+    return Response(LeaveRequestSerializer(leave.cancel(request, item)).data)
+
+
+@extend_schema(responses=CalendarEntrySerializer(many=True))
+@api_view(["GET"])
+@permission_classes(PARENT)
+def school_calendar(request):
+    """Holidays and events of the current session."""
+    session = AcademicSession.current()
+    if session is None:
+        return Response([])
+    entries = CalendarEntry.objects.filter(end_date__gte=session.start_date, start_date__lte=session.end_date)
+    return Response(CalendarEntrySerializer(entries, many=True).data)

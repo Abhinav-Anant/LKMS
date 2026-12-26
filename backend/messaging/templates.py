@@ -103,6 +103,32 @@ def notice_published(ctx):
     return [(phone, f"{_school()}: {notice.title}\n\n{body}{FOOTER}", None) for phone in ctx["phones"]]
 
 
+def homework_posted(ctx):
+    post = ctx["homework"]
+    body = post.body if len(post.body) <= 700 else post.body[:700].rsplit(" ", 1)[0] + "…"
+    heading = f"{post.subject.name} {post.kind}" if post.subject else post.get_kind_display().lower()
+    due = f"\nDue: {_date(post.due_date)}" if post.due_date else ""
+    enrollments = post.section.enrollments.filter(status="active").select_related("student")
+    messages = []
+    for e in enrollments:
+        messages += _about(e.student, f"{heading} for {e.student.full_name} ({_date(post.date)})\n\n"
+                                      f"{post.title}" + (f"\n{body}" if body else "") + due)
+    return messages
+
+
+def leave_decided(ctx):
+    leave = ctx["leave"]
+    s = leave.student
+    days = _date(leave.start_date)
+    if leave.end_date != leave.start_date:
+        days += f" to {_date(leave.end_date)}"
+    outcome = "approved" if leave.status == "approved" else "not approved"
+    note = f" {leave.decision_note}" if leave.decision_note else ""
+    text = f"leave for {s.full_name} on {days} is {outcome}.{note}"
+    phone = leave.requested_by.phone if leave.requested_by and leave.requested_by.phone else student_phone(s)
+    return [(phone, f"{_school()}: {text}{FOOTER}", s)] if phone else []
+
+
 def report_card_published(ctx):
     from .models import OutgoingMessage
 
@@ -131,6 +157,8 @@ BUILDERS = {
     "admission.status_changed": admission_status_changed,
     "attendance.absent": attendance_absent,
     "notice.published": notice_published,
+    "homework.posted": homework_posted,
+    "leave.decided": leave_decided,
     "report_card.published": report_card_published,
     "tc.issued": tc_issued,
 }

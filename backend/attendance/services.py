@@ -10,6 +10,7 @@ from staffing.services import stands_in_for_class_teacher
 from schoolcalendar.services import SUNDAY, holiday_on
 from students.models import Student
 
+from .leave import students_on_leave
 from .models import AttendanceRecord
 
 # Teachers may correct attendance up to this many days back; admin and principal any day.
@@ -83,7 +84,8 @@ def mark(request, section, day, rows):
     audit.record(request, "attendance.marked", section, date=day.isoformat(), changed=changed, rows=len(rows))
     # Tell parents the same day only; corrections to earlier days stay quiet.
     if day == timezone.localdate():
-        for student in Student.objects.filter(pk__in=newly_absent):
+        on_leave = students_on_leave(day, newly_absent)
+        for student in Student.objects.filter(pk__in=set(newly_absent) - on_leave):
             notify("attendance.absent", student=student, date=day)
     return changed
 
