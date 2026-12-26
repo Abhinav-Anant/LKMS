@@ -101,8 +101,11 @@ def _card(pdf, school, enrollment, x, y):
             continue
         pdf.setFont("Helvetica", 6.5)
         pdf.drawString(x + 3 * mm, line_y, label)
-        pdf.setFont("Helvetica-Bold", 6.5)
-        pdf.drawString(x + 16 * mm, line_y, _fit(pdf, value, "Helvetica-Bold", 6.5, CARD_W - 18 * mm))
+        size = 6.5
+        while size > 5 and pdf.stringWidth(str(value), "Helvetica-Bold", size) > CARD_W - 18 * mm:
+            size -= 0.25  # long names get smaller letters before they are cut
+        pdf.setFont("Helvetica-Bold", size)
+        pdf.drawString(x + 16 * mm, line_y, _fit(pdf, value, "Helvetica-Bold", size, CARD_W - 18 * mm))
         line_y -= 3.1 * mm
     address = ", ".join(filter(None, [student.address_line.replace("\n", " "), student.city]))
     pdf.setFont("Helvetica", 6)

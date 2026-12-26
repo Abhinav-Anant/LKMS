@@ -10,6 +10,7 @@ import { api, fetchFileUrl } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { CATEGORIES, ENROLLMENT_STATUS_LABELS, GENDERS, RELATIONSHIPS, STUDENT_STATUS_LABELS, formatDate, formatDateTime } from "@/lib/labels";
 import type { StudentDetail as Detail, IssuedCode } from "@/lib/types";
+import { GovernmentRecords } from "@/pages/staff/records/GovernmentRecords";
 
 export default function StudentDetail() {
   const { id } = useParams();
@@ -35,7 +36,7 @@ export default function StudentDetail() {
             Admission no. <span className="font-mono text-foreground">{s.admission_number}</span> · admitted {formatDate(s.admission_date)}
             {s.admitted_in_class_name && ` in ${s.admitted_in_class_name}`}
           </p>
-          <p className="text-sm">{STUDENT_STATUS_LABELS[s.status] ?? s.status}</p>
+          <p className="text-sm">{STUDENT_STATUS_LABELS[s.status] ?? s.status}{s.is_rte && " · RTE student"}</p>
           {can("fees.view") && (
             <Link to={`/staff/fees?student=${s.id}`} className="mr-4 text-sm text-primary underline-offset-4 hover:underline">
               Fees
@@ -103,6 +104,8 @@ export default function StudentDetail() {
           ))}
         </div>
       </Panel>
+
+      <GovernmentRecords student={s} />
 
       <Panel title="Details">
         <Rows

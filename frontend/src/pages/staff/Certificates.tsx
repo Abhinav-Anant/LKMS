@@ -6,14 +6,40 @@ import { ErrorNote, Panel } from "@/components/Panel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { ApiError, api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { TC_STATUS_LABELS, formatDate, formatMoney, todayISO } from "@/lib/labels";
 import type { Paginated, StudentListItem, TransferCertificate } from "@/lib/types";
 import { openPdf } from "@/pages/staff/fees/receipt";
+import { Bonafides, IdCards, Register, UdiseExport } from "@/pages/staff/records/CertificateTabs";
 
 export default function Certificates() {
+  const { can } = useAuth();
+  const students = can("students.view");
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">Certificates and records</h1>
+      <Tabs defaultValue={can("tc.view") ? "tc" : "bonafide"}>
+        <TabsList className="flex h-auto flex-wrap">
+          {can("tc.view") && <TabsTrigger value="tc">Transfer certificates</TabsTrigger>}
+          {students && <TabsTrigger value="bonafide">Bonafide</TabsTrigger>}
+          {students && <TabsTrigger value="cards">ID cards</TabsTrigger>}
+          {students && <TabsTrigger value="register">Admission register</TabsTrigger>}
+          {students && <TabsTrigger value="udise">UDISE+ and APAAR</TabsTrigger>}
+        </TabsList>
+        {can("tc.view") && <TabsContent value="tc"><TransferCertificates /></TabsContent>}
+        {students && <TabsContent value="bonafide"><Bonafides /></TabsContent>}
+        {students && <TabsContent value="cards"><IdCards /></TabsContent>}
+        {students && <TabsContent value="register"><Register /></TabsContent>}
+        {students && <TabsContent value="udise"><UdiseExport /></TabsContent>}
+      </Tabs>
+    </div>
+  );
+}
+
+function TransferCertificates() {
   const { can } = useAuth();
   const [status, setStatus] = useState("");
   const [search, setSearch] = useState("");
@@ -24,7 +50,6 @@ export default function Certificates() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">Transfer certificates</h1>
         <p className="text-sm text-muted-foreground">
           The office records a parent's request. The principal issues it, which marks the student as left. Unpaid fees block the TC
           unless the principal gives a reason.

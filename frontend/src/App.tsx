@@ -13,6 +13,7 @@ import Certificates from "@/pages/staff/Certificates";
 import Exams from "@/pages/staff/exams/Exams";
 import Results from "@/pages/staff/exams/Results";
 import Reports from "@/pages/staff/Reports";
+import Rte from "@/pages/staff/Rte";
 import Children from "@/pages/parent/Children";
 import ParentLogin from "@/pages/parent/Login";
 import ParentNotices from "@/pages/parent/Notices";
@@ -99,6 +100,7 @@ export default function App() {
               <Route path="exams/:termId/sections/:sectionId" element={<Results />} />
               <Route path="certificates" element={<Certificates />} />
               <Route path="reports" element={<Reports />} />
+              <Route path="rte" element={<Rte />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>

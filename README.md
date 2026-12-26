@@ -19,6 +19,7 @@ a sample CBSE school.
 - `docs/FEES.md` – fee setup, invoices, receipts, UPI QR payments and how staff verify them
 - `docs/PORTALS.md` – teacher, parent and admin portals: sign-in, attendance, marks, timetable, notices, users
 - `docs/WHATSAPP.md` – WhatsApp alerts: what is sent, safety limits, opt-outs and server setup
+- `docs/RECORDS.md` – RTE seats and claims, UDISE+ and APAAR, ID cards, bonafide certificates, admission register
 - `docs/EXAMS.md` – exam terms, report cards, transfer certificates and school-wide reports
 - `docs/DEPLOY.md` – step-by-step setup on a server (Ubuntu VPS, PostgreSQL, Nginx, HTTPS, WhatsApp, backups)
 - `docs/NEW_SCHOOL.md` – setting LKMS up for a new school: what to collect from the school, the answers file, the wizard

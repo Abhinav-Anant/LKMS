@@ -122,7 +122,7 @@ def _session(request):
 
 
 def _money(value):
-    return None if value is None else str(value)
+    return None if value is None else f"{value:.2f}"  # the same on every database
 
 
 class SummaryView(APIView):

@@ -191,6 +191,7 @@ export interface StudentListItem {
   date_of_birth: string;
   gender: string;
   status: string;
+  is_rte: boolean;
   class_name: string | null;
   section_name: string | null;
 }
@@ -209,6 +210,7 @@ export interface Guardian {
 }
 
 export interface StudentDetail {
+  is_rte: boolean;
   id: number;
   admission_number: string;
   admission_date: string;

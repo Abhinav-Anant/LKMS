@@ -83,7 +83,7 @@ def test_claims_are_capped_at_the_lower_of_state_amount_and_class_fee(school, cl
 
     summary = client_for("office").get("/api/v1/rte/summary/").data
     row = summary["rows"][0]
-    assert (row["class_fee"], row["entitlement"], row["claimed"], row["received"]) == ("10000", "10000", "10000.00", "4000.00")
+    assert (row["class_fee"], row["entitlement"], row["claimed"], row["received"]) == ("10000.00", "10000.00", "10000.00", "4000.00")
     assert row["class_label"] == "Class 1 A" and len(row["claims"]) == 2
 
     export = client_for("office").get("/api/v1/rte/export/")
