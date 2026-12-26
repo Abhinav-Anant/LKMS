@@ -803,3 +803,38 @@ export interface BackupStatus {
   retention: { daily: number; weekly: number; monthly: number };
   backups: { name: string; size: number; taken_at: string }[];
 }
+
+export interface ExpenseCategory {
+  id: number;
+  name: string;
+  is_active: boolean;
+}
+
+export interface Expense {
+  id: number;
+  voucher_number: string;
+  spent_on: string;
+  category: number;
+  category_name: string;
+  amount: string;
+  mode: string;
+  mode_label: string;
+  paid_to: string;
+  description: string;
+  reference: string;
+  has_bill: boolean;
+  status: "recorded" | "cancelled";
+  recorded_by: string | null;
+  cancelled_by: string | null;
+  cancel_reason: string;
+}
+
+export interface ExpenseSummary {
+  from: string;
+  to: string;
+  fees_received: string;
+  spent: string;
+  difference: string;
+  by_category: { category: number; label: string; total: string }[];
+  by_mode: { mode: string; label: string; total: string }[];
+}

@@ -10,6 +10,7 @@ import Apply from "@/pages/public/Apply";
 import Home from "@/pages/public/Home";
 import ChildDetail from "@/pages/parent/ChildDetail";
 import Certificates from "@/pages/staff/Certificates";
+import Expenses from "@/pages/staff/expenses/Expenses";
 import Exams from "@/pages/staff/exams/Exams";
 import Results from "@/pages/staff/exams/Results";
 import Reports from "@/pages/staff/Reports";
@@ -83,6 +84,7 @@ export default function App() {
               <Route path="fees/concessions" element={<Concessions />} />
               <Route path="fees/reports" element={<FeeReports />} />
               <Route path="fees/setup" element={<FeeSetup />} />
+              <Route path="expenses" element={<Expenses />} />
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="classes" element={<MyClasses />} />
               <Route path="classes/:sectionId/attendance" element={<Attendance />} />
