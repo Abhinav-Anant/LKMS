@@ -45,6 +45,7 @@ class LogoutSerializer(serializers.Serializer):
 
 
 class LogoutView(APIView):
+    allow_temporary_password = True
     serializer_class = LogoutSerializer
 
     def post(self, request):
@@ -56,6 +57,7 @@ class LogoutView(APIView):
 
 
 class MeView(generics.RetrieveUpdateAPIView):
+    allow_temporary_password = True
     serializer_class = MeSerializer
     permission_classes = [IsAuthenticated]
 
@@ -64,6 +66,7 @@ class MeView(generics.RetrieveUpdateAPIView):
 
 
 class ChangePasswordView(APIView):
+    allow_temporary_password = True
     serializer_class = ChangePasswordSerializer
 
     def post(self, request):

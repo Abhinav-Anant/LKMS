@@ -127,7 +127,7 @@ def generate_invoices(request, installment, class_ids=None):
     """
     session = installment.session
     enrollments = (
-        Enrollment.objects.filter(session=session, status=Enrollment.Status.ACTIVE)
+        Enrollment.objects.filter(session=session, status__in=Enrollment.IN_CLASS)
         .select_related("student", "section__school_class")
         .order_by("section__school_class__order", "student__first_name")
     )

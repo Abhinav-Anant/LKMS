@@ -38,6 +38,8 @@ class ChangePasswordSerializer(serializers.Serializer):
         return value
 
     def validate_new_password(self, value):
+        if self.context["request"].user.check_password(value):
+            raise serializers.ValidationError("Choose a password different from the current one.")
         password_validation.validate_password(value, self.context["request"].user)
         return value
 

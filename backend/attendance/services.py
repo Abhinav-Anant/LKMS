@@ -17,7 +17,7 @@ TEACHER_EDIT_DAYS = 7
 def roster(section):
     """Students studying in the section, in roll order."""
     return (
-        Enrollment.objects.filter(section=section, status=Enrollment.Status.ACTIVE)
+        Enrollment.objects.filter(section=section, status__in=Enrollment.IN_CLASS)
         .select_related("student")
         .order_by("roll_number", "student__first_name")
     )

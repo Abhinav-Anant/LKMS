@@ -13,6 +13,7 @@ import { ApiError, api } from "@/lib/api";
 import { formatDate, formatTime } from "@/lib/labels";
 import type { Paginated, PeriodSlot, SchoolClass, StaffUser, Subject, TeachingAssignment } from "@/lib/types";
 
+import Promotion from "./Promotion";
 import Timetable from "./Timetable";
 
 function useTeachers() {
@@ -51,6 +52,7 @@ export default function Setup() {
           <TabsTrigger value="periods">Bell times</TabsTrigger>
           <TabsTrigger value="subject-list">Subjects</TabsTrigger>
           <TabsTrigger value="sessions">Sessions</TabsTrigger>
+          <TabsTrigger value="promotion">Promotion</TabsTrigger>
         </TabsList>
         <TabsContent value="sections"><Sections /></TabsContent>
         <TabsContent value="subjects"><Assignments /></TabsContent>
@@ -58,6 +60,7 @@ export default function Setup() {
         <TabsContent value="periods"><Periods /></TabsContent>
         <TabsContent value="subject-list"><Subjects /></TabsContent>
         <TabsContent value="sessions"><Sessions /></TabsContent>
+        <TabsContent value="promotion"><Promotion /></TabsContent>
       </Tabs>
     </div>
   );

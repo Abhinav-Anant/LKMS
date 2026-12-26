@@ -63,7 +63,7 @@ def _pct(part, whole):
 
 def strength(params):
     session = _session(params)
-    active = Enrollment.objects.filter(session=session, status=Enrollment.Status.ACTIVE)
+    active = Enrollment.objects.filter(session=session, status__in=Enrollment.IN_CLASS)
     by_section = defaultdict(Counter)
     for section_id, gender, category in active.values_list("section_id", "student__gender", "student__category"):
         by_section[section_id][gender] += 1

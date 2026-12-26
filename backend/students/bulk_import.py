@@ -529,7 +529,7 @@ def run(request, rows, session=None, photos=None, photo_names=None):
             incoming[sections[row["section_key"]].pk] = incoming.get(sections[row["section_key"]].pk, 0) + 1
         for section_id, count in incoming.items():
             section = Section.objects.select_for_update().get(pk=section_id)
-            active = section.enrollments.filter(status=Enrollment.Status.ACTIVE).count()
+            active = section.enrollments.filter(status__in=Enrollment.IN_CLASS).count()
             if active + count > section.capacity:
                 raise ValidationError(
                     f"{section.school_class.name} {section.name} holds {section.capacity} students; it already has {active} "

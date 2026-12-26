@@ -108,6 +108,14 @@ elif DEBUG:
 else:
     raise ImproperlyConfigured("DATABASE_URL must be set when DJANGO_DEBUG is off")
 
+# Rate limit counts live in the database so that all Gunicorn workers share them.
+# The table is created by core migration 0007.
+CACHES = {"default": {
+    "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+    "LOCATION": "lkms_cache",
+    "OPTIONS": {"MAX_ENTRIES": 50_000},
+}}
+
 AUTH_USER_MODEL = "users.User"
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -147,7 +155,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "users.authentication.StaffJWTAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
@@ -160,6 +168,9 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 25,
+    # Rate limits count requests per client address. Only the addresses added by our own proxies can be
+    # trusted; anything before them in X-Forwarded-For is typed by the client.
+    "NUM_PROXIES": int(os.getenv("TRUSTED_PROXY_COUNT", "1")),
     "DEFAULT_THROTTLE_RATES": {
         "public_application": os.getenv("THROTTLE_PUBLIC_APPLICATION", "10/hour"),
         "public_tracking": os.getenv("THROTTLE_PUBLIC_TRACKING", "30/hour"),

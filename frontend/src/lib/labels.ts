@@ -61,6 +61,7 @@ export const ENROLLMENT_STATUS_LABELS: Record<string, string> = {
   active: "Studying",
   promoted: "Promoted",
   detained: "Detained",
+  completed: "Passed out",
   left: "Left school",
 };
 

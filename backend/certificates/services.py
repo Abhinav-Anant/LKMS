@@ -26,8 +26,19 @@ def fees_due(student):
 
 
 def last_enrollment(student):
-    return (Enrollment.objects.filter(student=student).select_related("section__school_class", "session")
-            .order_by("-session__start_date").first())
+    """The latest class the student has actually sat in: a place in a session yet to start does not count."""
+    enrollments = (Enrollment.objects.filter(student=student).select_related("section__school_class", "session")
+                   .order_by("-session__start_date"))
+    current = AcademicSession.current()
+    started = max(timezone.localdate(), current.start_date) if current else timezone.localdate()
+    return enrollments.filter(session__start_date__lte=started).first() or enrollments.first()
+
+
+def _enrollments_from_now(student):
+    """The student's places in the current session and any later one they are already promoted into."""
+    enrollments = Enrollment.objects.filter(student=student)
+    session = AcademicSession.current()
+    return enrollments.filter(session__start_date__gte=session.start_date) if session else enrollments
 
 
 def snapshot(student):
@@ -75,7 +86,8 @@ def issue(tc, user, dues_waived_reason=""):
     tc.details = snapshot(tc.student)
     tc.save()
     Student.objects.filter(pk=tc.student_id).update(status=Student.Status.TC_ISSUED)
-    Enrollment.objects.filter(student=tc.student, status=Enrollment.Status.ACTIVE).update(status=Enrollment.Status.LEFT)
+    _enrollments_from_now(tc.student).filter(status__in=Enrollment.IN_CLASS).exclude(
+        status=Enrollment.Status.COMPLETED).update(status=Enrollment.Status.LEFT)
     return tc
 
 
@@ -92,7 +104,9 @@ def cancel(tc, user, reason):
     if was_issued:
         student = tc.student
         if student.status == Student.Status.TC_ISSUED:
-            Student.objects.filter(pk=student.pk).update(status=Student.Status.ACTIVE)
-            current = Enrollment.objects.filter(student=student, session__is_current=True, status=Enrollment.Status.LEFT)
-            current.update(status=Enrollment.Status.ACTIVE)
+            last = last_enrollment(student)
+            passed_out = last is not None and last.status == Enrollment.Status.COMPLETED
+            Student.objects.filter(pk=student.pk).update(
+                status=Student.Status.ALUMNI if passed_out else Student.Status.ACTIVE)
+            _enrollments_from_now(student).filter(status=Enrollment.Status.LEFT).update(status=Enrollment.Status.ACTIVE)
     return tc
