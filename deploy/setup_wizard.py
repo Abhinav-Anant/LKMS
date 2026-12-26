@@ -490,13 +490,13 @@ def go_live(runner, answers, email):
     domain = answers["domain"]
     deploy = runner.repo / "deploy"
     units = ["lkms-web.service", "lkms-backup.service", "lkms-backup.timer", "lkms-fee-reminders.service",
-             "lkms-fee-reminders.timer"]
+             "lkms-fee-reminders.timer", "lkms-push-sender.service"]
     if answers["whatsapp"]:
         units.append("lkms-whatsapp-sender.service")
     print("\nTurning on the website, backups and reminders")
     runner.run(["cp", *[str(deploy / unit) for unit in units], "/etc/systemd/system/"])
     runner.run(["systemctl", "daemon-reload"])
-    enable = ["lkms-web", "lkms-backup.timer", "lkms-fee-reminders.timer"]
+    enable = ["lkms-web", "lkms-backup.timer", "lkms-fee-reminders.timer", "lkms-push-sender"]
     if answers["whatsapp"]:
         enable.append("lkms-whatsapp-sender")
     runner.run(["systemctl", "enable", "--now", *enable])

@@ -81,3 +81,15 @@ and the 75% attendance warning are also guesses.
 | Notices | `/api/v1/notices/` |
 | Parent portal | `/api/v1/parent/children/`, `children/<id>/attendance/`, `fees/`, `receipts/<payment>/`, `marks/`, `timetable/`, `/api/v1/parent/notices/` |
 | Reports | `GET /api/v1/reports/dashboard/` |
+
+## The parent app and notifications
+
+Parents can install the portal as an app and get the school's messages as notifications, in addition to WhatsApp.
+
+- **Android:** open `/parent` in Chrome, sign in, tap **Install app**, then **Turn notifications on**.
+- **iPhone or iPad (iOS 16.4+):** open `/parent` in Safari, **Share → Add to Home Screen**, open the new icon, sign in, turn notifications on.
+- The app's name, colour and icon come from School setup (name, brand colour, logo).
+- Every WhatsApp alert is copied to the parent's devices, even if they opted out of WhatsApp. Sign-in codes are not.
+  Quiet hours apply. Signing out stops notifications on that device.
+- Needs HTTPS and the `lkms-push-sender` service (`deploy/lkms-push-sender.service`). No keys to set up.
+  The server must be able to reach the browser makers' push services over HTTPS.

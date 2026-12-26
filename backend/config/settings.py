@@ -65,6 +65,7 @@ INSTALLED_APPS = [
     "notices",
     "portal",
     "messaging",
+    "push",
     "exams",
     "certificates",
 ]

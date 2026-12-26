@@ -18,6 +18,7 @@ What ends up on the server:
 | WhatsApp server (Docker) | Blastup, linked to the school's phone |
 | `lkms-backup.timer` | nightly backup at 02:30 |
 | `lkms-fee-reminders.timer` | fee reminders every morning at 10:00 |
+| `lkms-push-sender` | sends app notifications to parents ([PORTALS.md](PORTALS.md)) |
 
 The config files for all of these are in the `deploy/` folder of the code.
 
@@ -207,7 +208,7 @@ The principal's dashboard shows a red warning if no backup has been taken for 36
 ## 9. Check everything is running
 
 ```bash
-systemctl status lkms-web lkms-whatsapp-sender --no-pager
+systemctl status lkms-web lkms-whatsapp-sender lkms-push-sender --no-pager
 systemctl list-timers 'lkms-*' certbot.timer --no-pager
 sudo docker compose -f /srv/lkms/docker-compose.yml ps
 ```
@@ -223,7 +224,7 @@ When new code has been pushed to GitHub:
 
 ```bash
 sudo -u lkms /srv/lkms/deploy/update.sh
-sudo systemctl restart lkms-web lkms-whatsapp-sender
+sudo systemctl restart lkms-web lkms-whatsapp-sender lkms-push-sender
 ```
 
 The script takes a backup first, pulls the code, installs anything new, updates the database, rebuilds the website
@@ -410,6 +411,16 @@ The principal's dashboard shows a red warning if no backup has been taken for 36
 sudo cp /srv/lkms/deploy/lkms-fee-reminders.service /srv/lkms/deploy/lkms-fee-reminders.timer /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now lkms-fee-reminders.timer
+```
+
+### App notifications
+
+Parents who install the portal as an app can get the school's messages as notifications (`PORTALS.md`). Needs HTTPS.
+
+```bash
+sudo cp /srv/lkms/deploy/lkms-push-sender.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now lkms-push-sender
 ```
 
 Reminders go out at 10:00 for fees due in 3 days, and every 7 days while a fee is overdue (`FEES.md`).
