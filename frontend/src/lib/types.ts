@@ -419,6 +419,39 @@ export interface SectionDetail extends Section {
   class_teacher_name: string;
 }
 
+/** A section of the new session a student can move into. */
+export interface PromotionTarget {
+  id: number;
+  label: string;
+  name: string;
+  capacity: number;
+  strength: number;
+}
+
+export interface PromotionStudent {
+  student: number;
+  name: string;
+  admission_number: string;
+  roll_number: number | null;
+  status: string;
+  status_label: string;
+  new_section: string;
+  new_roll_number: number | null;
+  can_move: boolean;
+  percent: string | null;
+  result: string;
+}
+
+export interface PromotionOverview {
+  section_label: string;
+  next_class: string | null;
+  promote_sections: PromotionTarget[];
+  detain_sections: PromotionTarget[];
+  pass_out_problem: string;
+  result_term: string;
+  students: PromotionStudent[];
+}
+
 export interface Subject {
   id: number;
   name: string;

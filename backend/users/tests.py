@@ -80,3 +80,27 @@ def test_teachers_cannot_manage_users_and_matrix_is_readable(client_for):
     matrix = client_for("principal").get("/api/v1/auth/permissions/").data
     marks = next(c for c in matrix["capabilities"] if c["key"] == "marks.enter")
     assert "teacher" in marks["roles"] and "office" not in marks["roles"]
+
+
+def test_temporary_password_only_allows_changing_it():
+    user = make_user("office", "clerk")
+    user.must_change_password = True
+    user.save()
+    client = APIClient()
+    tokens = client.post("/api/v1/auth/login/", {"username": "clerk", "password": "Correct-horse-9"}, format="json").data
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {tokens['access']}")
+
+    refused = client.get("/api/v1/students/")
+    assert refused.status_code == 403 and refused.data["detail"].code == "password_change_required"
+    assert client.get("/api/v1/academics/my-sections/").status_code == 403
+    assert client.get("/api/v1/auth/me/").status_code == 200
+    assert client.get("/api/v1/school/").status_code == 200  # public; the password page shows the school's name
+
+    def change(new):
+        return client.post("/api/v1/auth/change-password/",
+                           {"current_password": "Correct-horse-9", "new_password": new}, format="json")
+
+    assert change("Correct-horse-9").status_code == 400  # keeping the temporary one is not a change
+    assert client.get("/api/v1/students/").status_code == 403
+    assert change("Better-horse-10").status_code == 200
+    assert client.get("/api/v1/students/").status_code == 200

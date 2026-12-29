@@ -52,7 +52,7 @@ class SectionViewSet(_Managed):
 
     def get_queryset(self):
         return Section.objects.select_related("session", "school_class", "class_teacher").annotate(
-            strength=Count("enrollments", filter=Q(enrollments__status=Enrollment.Status.ACTIVE))
+            strength=Count("enrollments", filter=Q(enrollments__status__in=Enrollment.IN_CLASS))
         ).order_by("-session__start_date", "school_class__order", "name")
 
 
@@ -118,7 +118,7 @@ class MySectionSerializer(serializers.Serializer):
 def my_sections(request):
     """The sections this staff member teaches in this session (all sections for admin and principal)."""
     sections = teacher_sections(request.user).annotate(
-        strength=Count("enrollments", filter=Q(enrollments__status=Enrollment.Status.ACTIVE))
+        strength=Count("enrollments", filter=Q(enrollments__status__in=Enrollment.IN_CLASS))
     ).order_by("school_class__order", "name")
     assignments = TeachingAssignment.objects.filter(section__in=sections).select_related("subject")
     by_section = {}

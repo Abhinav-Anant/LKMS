@@ -92,7 +92,12 @@ class Enrollment(models.Model):
         ACTIVE = "active", "Studying"
         PROMOTED = "promoted", "Promoted"
         DETAINED = "detained", "Detained"
+        COMPLETED = "completed", "Passed out"
         LEFT = "left", "Left school"
+
+    # Everyone who belongs to the section in that session. Promotion can be done before the session ends, so
+    # registers, marks and fees of the old session keep counting a promoted child.
+    IN_CLASS = (Status.ACTIVE, Status.PROMOTED, Status.DETAINED, Status.COMPLETED)
 
     student = models.ForeignKey("students.Student", on_delete=models.PROTECT, related_name="enrollments")
     session = models.ForeignKey(AcademicSession, on_delete=models.PROTECT, related_name="enrollments")

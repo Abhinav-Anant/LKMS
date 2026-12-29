@@ -239,6 +239,7 @@ If the WhatsApp server code changed (`whatsapp-server/`), also run
 | --- | --- |
 | Site does not load at all | `sudo nginx -t`, `sudo systemctl status nginx`, and that the DNS A record points at this server (`ping erp.yourschool.in`) |
 | "502 Bad Gateway" | the back end is not running: `sudo journalctl -u lkms-web -n 50` |
+| Everyone gets "Request was throttled" at once | Another proxy (Cloudflare, a load balancer) sits in front of Nginx, so all visitors seem to share one address. Set `TRUSTED_PROXY_COUNT=2` in `backend/.env` and `sudo systemctl restart lkms-web` |
 | "400 Bad Request" on every page | `DJANGO_ALLOWED_HOSTS` in `backend/.env` does not match the address; fix it and `sudo systemctl restart lkms-web` |
 | Sign-in works but saving fails with a CSRF error | `DJANGO_CSRF_TRUSTED_ORIGINS` must be `https://` plus the address |
 | Uploading a document fails | the file is over 5 MB, or `/srv/lkms-data` is not owned by `lkms` |

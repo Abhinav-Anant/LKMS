@@ -1,14 +1,13 @@
+from rest_framework.throttling import BaseThrottle
+
 from .models import AuditLog
 
 
 def client_ip(request):
+    """The address our own proxy saw. Earlier entries of X-Forwarded-For are sent by the client and can be faked."""
     if request is None:
         return None
-    # Behind Nginx the real client address is the first entry of X-Forwarded-For.
-    forwarded = request.META.get("HTTP_X_FORWARDED_FOR")
-    if forwarded:
-        return forwarded.split(",")[0].strip() or None
-    return request.META.get("REMOTE_ADDR")
+    return BaseThrottle().get_ident(request) or None
 
 
 def record(request, action, obj, **details):

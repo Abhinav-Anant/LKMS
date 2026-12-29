@@ -195,7 +195,7 @@ def admit(request, application, section, admission_date=None, roll_number=None):
     section = Section.objects.select_for_update().get(pk=section.pk)
     if section.session_id != application.session_id or section.school_class_id != application.class_applied_id:
         raise ValidationError({"section": f"Choose a section of {application.class_applied} for {application.session}."})
-    active = section.enrollments.filter(status=Enrollment.Status.ACTIVE).count()
+    active = section.enrollments.filter(status__in=Enrollment.IN_CLASS).count()
     if active >= section.capacity:
         raise ValidationError({"section": f"Section {section.name} is full ({section.capacity} students)."})
 

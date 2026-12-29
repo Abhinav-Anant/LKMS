@@ -58,11 +58,31 @@ After signing in, a parent sees each child, and for each child:
 - **School setup:** class teachers and section capacity, subject teachers per section, the timetable grid,
   bell times, subjects and academic sessions (make current, open or close admissions). A teacher cannot be put in two
   classes in the same period.
-- **Users:** add staff with a temporary password, change role, deactivate, reset password. Only an administrator can
+- **School setup > Promotion:** move a section into the next session at year end (see below).
+- **Users:** add staff with a temporary password, change role, deactivate, reset password. Until a temporary password is
+  replaced, the API refuses everything except changing it. Only an administrator can
   create or change administrator accounts. Nobody can deactivate themselves. The page also shows which role can do
   what. Changing those rules is a code change in `backend/core/permissions.py`.
 - **Notices:** office staff, principal and administrator post to everyone, staff only, or parents, for the whole
   school or chosen classes.
+
+## Year-end promotion
+
+In **School setup**:
+
+1. **Sessions:** add the new session if it is not there.
+2. **Promotion:** press **Copy sections** to give the new session the same sections, then go through each section.
+   Every child is set to move up to the section of the same name; change the ones who stay in the same class or go to
+   another section, then save. The last exam term's result is shown to help decide. It never decides by itself.
+3. **Sessions:** press **Make current** when the new session starts, then set class teachers, subject teachers and the
+   timetable for it.
+
+Step 2 can be done before the old session ends: its registers, marks and fees keep listing the promoted children. The
+highest class can be passed out only once the session is over or the new one is current, because that ends the
+parents' portal access. A child who is leaving needs a transfer certificate instead: choose **Decide later**.
+
+**Undo** puts one child back, until attendance, marks, fee bills or concessions exist for them in the new session.
+Concessions are per session and are not carried over: request them again for the new session.
 
 ## Placeholders to confirm with the school
 
@@ -73,6 +93,7 @@ and the 75% attendance warning are also guesses.
 
 | Area | Endpoints |
 | --- | --- |
+| Promotion | `GET/POST academics/promotion/`, `POST academics/promotion/undo/`, `POST academics/promotion/copy-sections/` |
 | Parent sign-in | `POST /api/v1/auth/parent/request-code/`, `POST /api/v1/auth/parent/verify-code/`, `POST /api/v1/auth/parent/issue-code/` (office) |
 | Staff accounts | `/api/v1/auth/users/` (+ `reset-password/`), `GET /api/v1/auth/permissions/` |
 | Teaching | `/api/v1/academics/subjects/`, `teaching-assignments/`, `periods/`, `timetable/`, `my-sections/`, `my-timetable/` |
