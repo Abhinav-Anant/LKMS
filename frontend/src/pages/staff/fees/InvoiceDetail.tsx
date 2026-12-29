@@ -84,9 +84,16 @@ export default function InvoiceDetail() {
               </TableFooter>
             </Table>
             <dl className="grid grid-cols-2 gap-2 text-sm sm:w-72 sm:justify-self-end">
+              {Number(inv.late_fee) > 0 && (
+                <>
+                  <dt className="text-muted-foreground">Late fee</dt><dd className="text-right tabular-nums">{formatMoney(inv.late_fee)}</dd>
+                </>
+              )}
               <dt className="text-muted-foreground">Paid</dt><dd className="text-right tabular-nums">{formatMoney(inv.amount_paid)}</dd>
               <dt className="font-semibold">Balance</dt><dd className="text-right font-semibold tabular-nums">{formatMoney(inv.balance)}</dd>
             </dl>
+            {inv.late_fee_waived && <p className="text-sm text-muted-foreground">No late fee is charged on this invoice (waived).</p>}
+            {open && Number(inv.late_fee) > 0 && can("fees.approve") && <WaiveLateFee invoiceId={inv.id} onDone={refresh} onError={setError} />}
           </Panel>
 
           <Panel title="Payments">
@@ -244,6 +251,19 @@ function PayLink({ invoiceId, onError }: { invoiceId: number; onError: (e: unkno
         <Button variant="outline" onClick={() => make.mutate()} disabled={make.isPending}>Create link</Button>
       )}
     </Panel>
+  );
+}
+
+function WaiveLateFee({ invoiceId, onDone, onError }: { invoiceId: number; onDone: () => void; onError: (e: unknown) => void }) {
+  const [reason, setReason] = useState("");
+  const waive = useMutation({ mutationFn: () => api.post(`/fees/invoices/${invoiceId}/waive-late-fee/`, { reason }), onSuccess: onDone, onError });
+  return (
+    <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); waive.mutate(); }}>
+      <Field label="Reason for waiving the late fee" required className="min-w-64 flex-1">
+        <Input value={reason} onChange={(e) => setReason(e.target.value)} />
+      </Field>
+      <Button type="submit" variant="outline" disabled={!reason || waive.isPending}>Waive late fee</Button>
+    </form>
   );
 }
 

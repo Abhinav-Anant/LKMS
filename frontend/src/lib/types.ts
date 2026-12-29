@@ -191,6 +191,7 @@ export interface StudentListItem {
   date_of_birth: string;
   gender: string;
   status: string;
+  is_rte: boolean;
   class_name: string | null;
   section_name: string | null;
 }
@@ -209,6 +210,7 @@ export interface Guardian {
 }
 
 export interface StudentDetail {
+  is_rte: boolean;
   id: number;
   admission_number: string;
   admission_date: string;
@@ -333,6 +335,7 @@ export interface InvoiceListItem {
   due_date: string;
   gross_amount: Money;
   concession_amount: Money;
+  late_fee: Money;
   net_amount: Money;
   amount_paid: Money;
   balance: Money;
@@ -340,6 +343,7 @@ export interface InvoiceListItem {
 }
 
 export interface InvoiceDetail extends InvoiceListItem {
+  late_fee_waived: boolean;
   session: number;
   session_name: string;
   cancel_reason: string;
@@ -386,6 +390,7 @@ export interface PublicInvoice {
   lines: InvoiceLine[];
   gross_amount: Money;
   concession_amount: Money;
+  late_fee: Money;
   net_amount: Money;
   amount_paid: Money;
   balance: Money;
@@ -417,6 +422,39 @@ export interface PayPage {
 
 export interface SectionDetail extends Section {
   class_teacher_name: string;
+}
+
+/** A section of the new session a student can move into. */
+export interface PromotionTarget {
+  id: number;
+  label: string;
+  name: string;
+  capacity: number;
+  strength: number;
+}
+
+export interface PromotionStudent {
+  student: number;
+  name: string;
+  admission_number: string;
+  roll_number: number | null;
+  status: string;
+  status_label: string;
+  new_section: string;
+  new_roll_number: number | null;
+  can_move: boolean;
+  percent: string | null;
+  result: string;
+}
+
+export interface PromotionOverview {
+  section_label: string;
+  next_class: string | null;
+  promote_sections: PromotionTarget[];
+  detain_sections: PromotionTarget[];
+  pass_out_problem: string;
+  result_term: string;
+  students: PromotionStudent[];
 }
 
 export interface Subject {
@@ -486,6 +524,7 @@ export interface AttendanceSheet {
     admission_number: string;
     status: AttendanceStatus | null;
     note: string;
+    on_approved_leave: boolean;
   }[];
 }
 
@@ -802,4 +841,94 @@ export interface BackupStatus {
   offsite_copy: boolean;
   retention: { daily: number; weekly: number; monthly: number };
   backups: { name: string; size: number; taken_at: string }[];
+}
+
+export interface CalendarEntry {
+  id: number;
+  title: string;
+  kind: "holiday" | "event";
+  kind_label: string;
+  start_date: string;
+  end_date: string;
+  students_only: boolean;
+  description: string;
+}
+
+export interface ParentHomework {
+  id: number;
+  kind: "homework" | "diary";
+  kind_label: string;
+  subject_name: string | null;
+  date: string;
+  title: string;
+  body: string;
+  due_date: string | null;
+}
+
+export interface HomeworkPost extends ParentHomework {
+  section: number;
+  whatsapp_queued_at: string | null;
+  created_by: number | null;
+  created_by_name: string | null;
+}
+
+export interface LeaveRequest {
+  id: number;
+  start_date: string;
+  end_date: string;
+  reason: string;
+  status: "pending" | "approved" | "rejected" | "cancelled";
+  status_label: string;
+  decision_note: string;
+}
+
+export interface StaffLeaveRequest extends LeaveRequest {
+  student_name: string;
+  class_label: string | null;
+  decided_by_name: string | null;
+  can_decide: boolean;
+}
+
+export interface ExpenseCategory {
+  id: number;
+  name: string;
+  is_active: boolean;
+}
+
+export interface Expense {
+  id: number;
+  voucher_number: string;
+  spent_on: string;
+  category: number;
+  category_name: string;
+  amount: string;
+  mode: string;
+  mode_label: string;
+  paid_to: string;
+  description: string;
+  reference: string;
+  has_bill: boolean;
+  status: "recorded" | "cancelled";
+  recorded_by: string | null;
+  cancelled_by: string | null;
+  cancel_reason: string;
+}
+
+export interface ExpenseSummary {
+  from: string;
+  to: string;
+  fees_received: string;
+  spent: string;
+  difference: string;
+  by_category: { category: number; label: string; total: string }[];
+  by_mode: { mode: string; label: string; total: string }[];
+}
+
+export interface SendResult {
+  recipients: number;
+  queued: number;
+  no_phone: number;
+  opted_out: number;
+  sample: string;
+  minutes: number;
 }

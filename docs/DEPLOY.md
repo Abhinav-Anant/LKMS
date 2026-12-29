@@ -18,6 +18,7 @@ What ends up on the server:
 | WhatsApp server (Docker) | Blastup, linked to the school's phone |
 | `lkms-backup.timer` | nightly backup at 02:30 |
 | `lkms-fee-reminders.timer` | fee reminders every morning at 10:00 |
+| `lkms-push-sender` | sends app notifications to parents ([PORTALS.md](PORTALS.md)) |
 
 The config files for all of these are in the `deploy/` folder of the code.
 
@@ -207,7 +208,7 @@ The principal's dashboard shows a red warning if no backup has been taken for 36
 ## 9. Check everything is running
 
 ```bash
-systemctl status lkms-web lkms-whatsapp-sender --no-pager
+systemctl status lkms-web lkms-whatsapp-sender lkms-push-sender --no-pager
 systemctl list-timers 'lkms-*' certbot.timer --no-pager
 sudo docker compose -f /srv/lkms/docker-compose.yml ps
 ```
@@ -223,7 +224,7 @@ When new code has been pushed to GitHub:
 
 ```bash
 sudo -u lkms /srv/lkms/deploy/update.sh
-sudo systemctl restart lkms-web lkms-whatsapp-sender
+sudo systemctl restart lkms-web lkms-whatsapp-sender lkms-push-sender
 ```
 
 The script takes a backup first, pulls the code, installs anything new, updates the database, rebuilds the website
@@ -239,6 +240,7 @@ If the WhatsApp server code changed (`whatsapp-server/`), also run
 | --- | --- |
 | Site does not load at all | `sudo nginx -t`, `sudo systemctl status nginx`, and that the DNS A record points at this server (`ping erp.yourschool.in`) |
 | "502 Bad Gateway" | the back end is not running: `sudo journalctl -u lkms-web -n 50` |
+| Everyone gets "Request was throttled" at once | Another proxy (Cloudflare, a load balancer) sits in front of Nginx, so all visitors seem to share one address. Set `TRUSTED_PROXY_COUNT=2` in `backend/.env` and `sudo systemctl restart lkms-web` |
 | "400 Bad Request" on every page | `DJANGO_ALLOWED_HOSTS` in `backend/.env` does not match the address; fix it and `sudo systemctl restart lkms-web` |
 | Sign-in works but saving fails with a CSRF error | `DJANGO_CSRF_TRUSTED_ORIGINS` must be `https://` plus the address |
 | Uploading a document fails | the file is over 5 MB, or `/srv/lkms-data` is not owned by `lkms` |
@@ -410,6 +412,16 @@ The principal's dashboard shows a red warning if no backup has been taken for 36
 sudo cp /srv/lkms/deploy/lkms-fee-reminders.service /srv/lkms/deploy/lkms-fee-reminders.timer /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now lkms-fee-reminders.timer
+```
+
+### App notifications
+
+Parents who install the portal as an app can get the school's messages as notifications (`PORTALS.md`). Needs HTTPS.
+
+```bash
+sudo cp /srv/lkms/deploy/lkms-push-sender.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now lkms-push-sender
 ```
 
 Reminders go out at 10:00 for fees due in 3 days, and every 7 days while a fee is overdue (`FEES.md`).

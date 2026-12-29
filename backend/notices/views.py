@@ -74,7 +74,7 @@ def send_to_parents(notice):
         return
     if notice.whatsapp_queued_at:
         return
-    enrollments = Enrollment.objects.filter(section__session__is_current=True, status=Enrollment.Status.ACTIVE)
+    enrollments = Enrollment.objects.filter(section__session__is_current=True, status__in=Enrollment.IN_CLASS)
     sections = list(notice.sections.all())
     if sections:
         enrollments = enrollments.filter(section__in=sections)

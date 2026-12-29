@@ -18,6 +18,10 @@ CAPABILITIES = {
     "fees.request_concession": {"admin", "principal", "accountant", "office"},
     "fees.approve": {"admin", "principal"},
     "audit.view": {"admin", "principal"},
+    # Expense book. Salaries are in it, so the office does not see it.
+    "expenses.view": {"admin", "principal", "accountant"},
+    "expenses.record": {"admin", "principal", "accountant"},
+    "expenses.cancel": {"admin", "principal"},
     # Phase 3: portals. Teachers are further limited to their own sections (academics.scope).
     "attendance.view": {"admin", "principal", "office", "teacher"},
     "attendance.mark": {"admin", "principal", "teacher"},
@@ -26,15 +30,29 @@ CAPABILITIES = {
     "notices.post": {"admin", "principal", "office", "teacher"},
     "notices.manage": {"admin", "principal", "office"},
     "users.manage": {"admin", "principal"},
+    "homework.post": {"admin", "principal", "teacher"},
+    "calendar.manage": {"admin", "principal", "office"},
     "reports.view": {"admin", "principal"},
     # Phase 4: WhatsApp
     "messaging.view": {"admin", "principal", "office"},
     "messaging.manage": {"admin", "principal"},
+    "messaging.send_student": {"admin", "principal", "office"},
+    "messaging.send": {"admin", "principal"},
     # Phase 5: transfer certificates and backups
     "tc.view": {"admin", "principal", "office"},
     "tc.request": {"admin", "principal", "office"},
     "tc.issue": {"admin", "principal"},
     "backups.view": {"admin", "principal"},
+    # Staff attendance, leave and substitute cover. Everyone on the staff applies for their own leave.
+    "leave.apply": {"admin", "principal", "office", "accountant", "teacher"},
+    "leave.approve": {"admin", "principal"},
+    "staff_attendance.manage": {"admin", "principal", "office"},
+    "substitutes.manage": {"admin", "principal", "office"},
+    # Student records: RTE seats, UDISE+/APAAR, bonafide certificates
+    "rte.view": {"admin", "principal", "office", "accountant"},
+    "rte.manage": {"admin", "principal", "accountant"},
+    "bonafide.issue": {"admin", "principal", "office"},
+    "bonafide.cancel": {"admin", "principal"},
 }
 
 

@@ -130,7 +130,7 @@ class InvoiceListSerializer(serializers.ModelSerializer):
         model = Invoice
         fields = [
             "id", "number", "student", "student_name", "admission_number", "class_name", "installment_name", "due_date",
-            "gross_amount", "concession_amount", "net_amount", "amount_paid", "balance", "status",
+            "gross_amount", "concession_amount", "late_fee", "net_amount", "amount_paid", "balance", "status",
         ]
 
 
@@ -142,7 +142,7 @@ class InvoiceDetailSerializer(InvoiceListSerializer):
 
     class Meta(InvoiceListSerializer.Meta):
         fields = InvoiceListSerializer.Meta.fields + [
-            "session", "session_name", "cancel_reason", "created_at", "lines", "payments", "upi_submissions",
+            "session", "session_name", "late_fee_waived", "cancel_reason", "created_at", "lines", "payments", "upi_submissions",
         ]
 
 
@@ -193,7 +193,7 @@ class PublicInvoiceSerializer(serializers.ModelSerializer):
         model = Invoice
         fields = [
             "number", "student_name", "class_name", "session_name", "installment_name", "due_date", "lines",
-            "gross_amount", "concession_amount", "net_amount", "amount_paid", "balance", "status",
+            "gross_amount", "concession_amount", "late_fee", "net_amount", "amount_paid", "balance", "status",
         ]
 
 

@@ -44,14 +44,14 @@ def _backups():
 def dashboard(request):
     session = AcademicSession.current()
     today = timezone.localdate()
-    active = Enrollment.objects.filter(session=session, status=Enrollment.Status.ACTIVE)
+    active = Enrollment.objects.filter(session=session, status__in=Enrollment.IN_CLASS)
     by_class = list(
         active.values(name=F("section__school_class__name"), order=F("section__school_class__order"))
         .annotate(students=Count("id")).order_by("order")
     )
 
     sections = Section.objects.filter(session=session).select_related("school_class").annotate(
-        strength=Count("enrollments", filter=Q(enrollments__status=Enrollment.Status.ACTIVE))
+        strength=Count("enrollments", filter=Q(enrollments__status__in=Enrollment.IN_CLASS))
     ).filter(strength__gt=0)
     marked = set(AttendanceRecord.objects.filter(date=today, section__session=session).values_list("section_id", flat=True))
     counts = dict(
@@ -59,8 +59,8 @@ def dashboard(request):
     )
 
     invoices = Invoice.objects.filter(session=session).exclude(status=Invoice.Status.CANCELLED)
-    totals = invoices.aggregate(gross=Sum("gross_amount"), concession=Sum("concession_amount"), paid=Sum("amount_paid"))
-    billed = (totals["gross"] or Decimal("0")) - (totals["concession"] or Decimal("0"))
+    totals = invoices.aggregate(gross=Sum("gross_amount"), concession=Sum("concession_amount"), late=Sum("late_fee"), paid=Sum("amount_paid"))
+    billed = (totals["gross"] or Decimal("0")) - (totals["concession"] or Decimal("0")) + (totals["late"] or Decimal("0"))
     paid = totals["paid"] or Decimal("0")
     month_collected = Payment.objects.filter(
         status=Payment.Status.COMPLETED, paid_on__year=today.year, paid_on__month=today.month

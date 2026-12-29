@@ -19,7 +19,7 @@ from .serializers import AssessmentSerializer, MarkSheetSerializer, SaveMarksSer
 
 def roster(section):
     return (
-        Enrollment.objects.filter(section=section, status=Enrollment.Status.ACTIVE)
+        Enrollment.objects.filter(section=section, status__in=Enrollment.IN_CLASS)
         .select_related("student")
         .order_by("roll_number", "student__first_name")
     )

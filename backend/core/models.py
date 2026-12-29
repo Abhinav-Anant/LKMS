@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.core.validators import RegexValidator
+from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models, transaction
 
 from .storage import RandomPath, get_private_storage
@@ -66,6 +66,17 @@ class SchoolProfile(models.Model):
     )
     fee_reminder_every_days = models.PositiveSmallIntegerField(
         default=7, help_text="Repeat the reminder every this many days while a fee is overdue"
+    )
+
+    late_fee_kind = models.CharField(
+        max_length=10, default="off",
+        choices=[("off", "No late fee"), ("once", "Once"), ("daily", "For every day late"), ("monthly", "For every month late")],
+    )
+    late_fee_amount = models.DecimalField(max_digits=10, decimal_places=2, default=0, validators=[MinValueValidator(0)])
+    late_fee_grace_days = models.PositiveSmallIntegerField(default=0, help_text="Days after the due date with no late fee")
+    late_fee_max = models.DecimalField(
+        max_digits=10, decimal_places=2, default=0, validators=[MinValueValidator(0)],
+        help_text="Most late fee on one invoice; 0 means no limit",
     )
 
     admission_number_prefix = models.CharField(

@@ -43,6 +43,21 @@ export function StaffLayout() {
                     My classes
                   </NavLink>
                 )}
+                {can("leave.apply") && (
+                  <NavLink to="/staff/team" className={navClass}>
+                    Staff leave
+                  </NavLink>
+                )}
+                {can("academics.view") && (
+                  <NavLink to="/staff/calendar" className={navClass}>
+                    Calendar
+                  </NavLink>
+                )}
+                {can("attendance.view") && (
+                  <NavLink to="/staff/student-leave" className={navClass}>
+                    Student leave
+                  </NavLink>
+                )}
                 {can("marks.view") && (
                   <NavLink to="/staff/exams" className={navClass}>
                     Exams
@@ -63,9 +78,19 @@ export function StaffLayout() {
                     Fees
                   </NavLink>
                 )}
-                {can("tc.view") && (
+                {can("expenses.view") && (
+                  <NavLink to="/staff/expenses" className={navClass}>
+                    Expenses
+                  </NavLink>
+                )}
+                {(can("tc.view") || can("students.view")) && (
                   <NavLink to="/staff/certificates" className={navClass}>
-                    TCs
+                    Certificates
+                  </NavLink>
+                )}
+                {can("rte.view") && (
+                  <NavLink to="/staff/rte" className={navClass}>
+                    RTE
                   </NavLink>
                 )}
                 {can("reports.view") && (

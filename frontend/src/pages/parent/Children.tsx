@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { AppSetup } from "@/components/AppSetup";
 import { ErrorNote } from "@/components/Panel";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -33,6 +34,7 @@ export default function Children() {
           </li>
         ))}
       </ul>
+      <AppSetup />
       <WhatsAppAlerts />
     </div>
   );

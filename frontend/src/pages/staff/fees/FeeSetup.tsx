@@ -144,9 +144,9 @@ function AmountGrid({ installmentId, installments, onPick }: { installmentId: st
 
 function Generate({ installmentId }: { installmentId: string }) {
   const queryClient = useQueryClient();
-  const [result, setResult] = useState<{ created: number; skipped_existing: number; skipped_no_fees: number } | null>(null);
+  const [result, setResult] = useState<{ created: number; skipped_existing: number; skipped_no_fees: number; skipped_rte: number } | null>(null);
   const run = useMutation({
-    mutationFn: () => api.post<{ created: number; skipped_existing: number; skipped_no_fees: number }>("/fees/invoices/generate/", { installment: Number(installmentId) }),
+    mutationFn: () => api.post<{ created: number; skipped_existing: number; skipped_no_fees: number; skipped_rte: number }>("/fees/invoices/generate/", { installment: Number(installmentId) }),
     onSuccess: (data) => {
       setResult(data);
       void queryClient.invalidateQueries({ queryKey: ["invoices"] });
@@ -162,7 +162,8 @@ function Generate({ installmentId }: { installmentId: string }) {
       {result && (
         <p role="status" className="text-sm">
           Created {result.created} invoices. {result.skipped_existing > 0 && `${result.skipped_existing} students already had one. `}
-          {result.skipped_no_fees > 0 && `${result.skipped_no_fees} students had no fees set for their class.`}
+          {result.skipped_no_fees > 0 && `${result.skipped_no_fees} students had no fees set for their class. `}
+          {result.skipped_rte > 0 && `${result.skipped_rte} RTE students were not billed.`}
         </p>
       )}
       <Button variant="outline" onClick={() => run.mutate()} disabled={run.isPending}>{run.isPending ? "Creating…" : "Create invoices for this installment"}</Button>

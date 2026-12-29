@@ -120,7 +120,7 @@ export default function Students() {
                     {s.admission_number}
                   </Link>
                 </TableCell>
-                <TableCell>{s.first_name} {s.last_name}</TableCell>
+                <TableCell>{s.first_name} {s.last_name}{s.is_rte && <span className="ml-2 text-xs font-medium text-muted-foreground">RTE</span>}</TableCell>
                 <TableCell>{s.class_name ? `${s.class_name}${s.section_name ? ` ${s.section_name}` : ""}` : <span className="text-muted-foreground">Not enrolled this session</span>}</TableCell>
                 <TableCell>{formatDate(s.date_of_birth)}</TableCell>
                 <TableCell>{STUDENT_STATUS_LABELS[s.status] ?? s.status}</TableCell>

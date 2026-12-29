@@ -32,12 +32,24 @@ Parent accounts have no password and cannot use the staff sign-in or any staff p
 
 - **Attendance:** the class teacher marks each child Present, Absent, Late or On leave for the day
   (*Mark the rest present* fills in the rest). Teachers can correct up to 7 days back; older days and other
-  classes need the principal. No future dates, no Sundays. Subject teachers can view the register but not change it.
+  classes need the principal. No future dates, no Sundays, no holidays. Subject teachers can view the register but not change it.
   *Monthly summary* shows each child's totals; late counts as present, under 75% is shown in red.
 - **Tests and marks:** a subject teacher creates a test (name, date, maximum marks) for a subject they teach in that
   section and enters marks, absences and remarks. Marks stay a draft until **Show to parents**. After that only the
   principal can change or withdraw them. The class teacher can see every subject's tests for their class.
 - **Notices:** teachers post to parents of their own classes.
+- **Homework and diary:** from **My classes**, the class teacher posts for the whole class or any subject; a subject
+  teacher posts for their own subject. Parents see the last 60 days. Ticking *Also send to parents on WhatsApp* sends
+  one message per child, once, within the usual quiet hours and daily limit.
+- **Student leave:** parents' requests. The class teacher (or principal, administrator) approves or declines; the
+  office can see them. Approved days are pre-filled as *On leave* on the register, days already marked absent change
+  to leave, and no "absent" message goes out for them. The parent gets the answer on WhatsApp.
+
+## School calendar
+
+**Calendar** holds holidays and events. Office, principal and administrator add them; all staff and parents see them.
+Sunday is always off and needs no entry. Attendance cannot be marked on a holiday. A holiday can be marked
+*for students only*. Code that needs working days should use `schoolcalendar.services`.
 
 ## Parents
 
@@ -48,6 +60,11 @@ After signing in, a parent sees each child, and for each child:
   receipts to download.
 - **Marks** that teachers have shown to parents.
 - **Timetable** for the child's class.
+- **Homework** and class diary notes.
+- **Leave:** ask for leave (up to 30 days at a time, a sick day can be reported up to 7 days late), see the answer,
+  and cancel a request that is still waiting or has not started.
+
+**Holidays** lists the school calendar.
 
 **Notices** shows school-wide notices for parents and notices for their children's classes.
 
@@ -58,11 +75,31 @@ After signing in, a parent sees each child, and for each child:
 - **School setup:** class teachers and section capacity, subject teachers per section, the timetable grid,
   bell times, subjects and academic sessions (make current, open or close admissions). A teacher cannot be put in two
   classes in the same period.
-- **Users:** add staff with a temporary password, change role, deactivate, reset password. Only an administrator can
+- **School setup > Promotion:** move a section into the next session at year end (see below).
+- **Users:** add staff with a temporary password, change role, deactivate, reset password. Until a temporary password is
+  replaced, the API refuses everything except changing it. Only an administrator can
   create or change administrator accounts. Nobody can deactivate themselves. The page also shows which role can do
   what. Changing those rules is a code change in `backend/core/permissions.py`.
 - **Notices:** office staff, principal and administrator post to everyone, staff only, or parents, for the whole
   school or chosen classes.
+
+## Year-end promotion
+
+In **School setup**:
+
+1. **Sessions:** add the new session if it is not there.
+2. **Promotion:** press **Copy sections** to give the new session the same sections, then go through each section.
+   Every child is set to move up to the section of the same name; change the ones who stay in the same class or go to
+   another section, then save. The last exam term's result is shown to help decide. It never decides by itself.
+3. **Sessions:** press **Make current** when the new session starts, then set class teachers, subject teachers and the
+   timetable for it.
+
+Step 2 can be done before the old session ends: its registers, marks and fees keep listing the promoted children. The
+highest class can be passed out only once the session is over or the new one is current, because that ends the
+parents' portal access. A child who is leaving needs a transfer certificate instead: choose **Decide later**.
+
+**Undo** puts one child back, until attendance, marks, fee bills or concessions exist for them in the new session.
+Concessions are per session and are not carried over: request them again for the new session.
 
 ## Placeholders to confirm with the school
 
@@ -73,11 +110,25 @@ and the 75% attendance warning are also guesses.
 
 | Area | Endpoints |
 | --- | --- |
+| Promotion | `GET/POST academics/promotion/`, `POST academics/promotion/undo/`, `POST academics/promotion/copy-sections/` |
 | Parent sign-in | `POST /api/v1/auth/parent/request-code/`, `POST /api/v1/auth/parent/verify-code/`, `POST /api/v1/auth/parent/issue-code/` (office) |
 | Staff accounts | `/api/v1/auth/users/` (+ `reset-password/`), `GET /api/v1/auth/permissions/` |
 | Teaching | `/api/v1/academics/subjects/`, `teaching-assignments/`, `periods/`, `timetable/`, `my-sections/`, `my-timetable/` |
 | Attendance | `GET/POST /api/v1/attendance/sheet/?section=&date=`, `GET /api/v1/attendance/month/?section=&month=` |
 | Marks | `/api/v1/assessments/` (+ `marks/`, `publish/`, `unpublish/`) |
 | Notices | `/api/v1/notices/` |
-| Parent portal | `/api/v1/parent/children/`, `children/<id>/attendance/`, `fees/`, `receipts/<payment>/`, `marks/`, `timetable/`, `/api/v1/parent/notices/` |
+| Calendar, homework, leave | `/api/v1/calendar/`, `/api/v1/homework/`, `/api/v1/attendance/leave/` (+ `decide/`) |
+| Parent portal | `/api/v1/parent/children/`, `children/<id>/attendance/`, `fees/`, `receipts/<payment>/`, `marks/`, `timetable/`, `homework/`, `leave/`, `/api/v1/parent/calendar/`, `/api/v1/parent/notices/` |
 | Reports | `GET /api/v1/reports/dashboard/` |
+
+## The parent app and notifications
+
+Parents can install the portal as an app and get the school's messages as notifications, in addition to WhatsApp.
+
+- **Android:** open `/parent` in Chrome, sign in, tap **Install app**, then **Turn notifications on**.
+- **iPhone or iPad (iOS 16.4+):** open `/parent` in Safari, **Share → Add to Home Screen**, open the new icon, sign in, turn notifications on.
+- The app's name, colour and icon come from School setup (name, brand colour, logo).
+- Every WhatsApp alert is copied to the parent's devices, even if they opted out of WhatsApp. Sign-in codes are not.
+  Quiet hours apply. Signing out stops notifications on that device.
+- Needs HTTPS and the `lkms-push-sender` service (`deploy/lkms-push-sender.service`). No keys to set up.
+  The server must be able to reach the browser makers' push services over HTTPS.

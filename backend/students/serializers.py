@@ -38,7 +38,7 @@ class StudentListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Student
-        fields = ["id", "admission_number", "first_name", "last_name", "date_of_birth", "gender", "status", "class_name", "section_name"]
+        fields = ["id", "admission_number", "first_name", "last_name", "date_of_birth", "gender", "status", "is_rte", "class_name", "section_name"]
 
     def _enrollment(self, obj):
         enrollments = getattr(obj, "current_enrollments", None)
@@ -64,7 +64,7 @@ class StudentDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = Student
         exclude = ["photo"]
-        read_only_fields = ["admission_number", "application", "admitted_in_class", "admission_date", "created_at", "updated_at"]
+        read_only_fields = ["admission_number", "is_rte", "application", "admitted_in_class", "admission_date", "created_at", "updated_at"]
 
     def get_has_photo(self, obj) -> bool:
         return bool(obj.photo)

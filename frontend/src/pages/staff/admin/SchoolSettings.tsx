@@ -43,6 +43,10 @@ interface Settings {
   captcha_enabled: boolean;
   fee_reminder_days_before: number;
   fee_reminder_every_days: number;
+  late_fee_kind: "off" | "once" | "daily" | "monthly";
+  late_fee_amount: string;
+  late_fee_grace_days: number;
+  late_fee_max: string;
   map_latitude: string | null;
   map_longitude: string | null;
   facebook_url: string;
@@ -243,6 +247,27 @@ export default function SchoolSettings() {
             <Field label="Remind again every this many days while overdue" required error={errors.fee_reminder_every_days}>
               <Input {...text("fee_reminder_every_days")} type="number" min={1} max={60} />
             </Field>
+            <Field label="Late fee" required error={errors.late_fee_kind}>
+              <NativeSelect {...text("late_fee_kind")}>
+                <option value="off">No late fee</option>
+                <option value="once">Charged once</option>
+                <option value="daily">For every day late</option>
+                <option value="monthly">For every month late</option>
+              </NativeSelect>
+            </Field>
+            {form.late_fee_kind !== "off" && (
+              <>
+                <Field label="Late fee amount (₹)" required error={errors.late_fee_amount}>
+                  <Input {...text("late_fee_amount")} type="number" min={0} step="0.01" />
+                </Field>
+                <Field label="Days after the due date with no late fee" required error={errors.late_fee_grace_days}>
+                  <Input {...text("late_fee_grace_days")} type="number" min={0} max={365} />
+                </Field>
+                <Field label="Most late fee on one invoice (₹)" hint="0 means no limit" required error={errors.late_fee_max}>
+                  <Input {...text("late_fee_max")} type="number" min={0} step="0.01" />
+                </Field>
+              </>
+            )}
           </div>
         </div>
       </Panel>

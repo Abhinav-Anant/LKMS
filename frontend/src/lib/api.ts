@@ -3,7 +3,8 @@
  *
  * The access token lives only in memory. The refresh token is kept in
  * sessionStorage so a reload keeps staff signed in, but closing the tab
- * signs them out.
+ * signs them out. A parent using the installed app stays signed in: there it
+ * is kept in localStorage (see `tokens.staySignedIn`).
  */
 
 const BASE = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
@@ -51,9 +52,16 @@ let accessToken: string | null = null;
 let refreshing: Promise<boolean> | null = null;
 let onSignedOut: () => void = () => {};
 
+// Set for a parent in the installed app.
+let keep = false;
+
 function readRefresh(): string | null {
   try {
-    return sessionStorage.getItem(REFRESH_KEY);
+    const session = sessionStorage.getItem(REFRESH_KEY);
+    if (session) return session;
+    const saved = localStorage.getItem(REFRESH_KEY);
+    keep = Boolean(saved);
+    return saved;
   } catch {
     return null;
   }
@@ -61,8 +69,9 @@ function readRefresh(): string | null {
 
 function writeRefresh(token: string | null) {
   try {
-    if (token) sessionStorage.setItem(REFRESH_KEY, token);
-    else sessionStorage.removeItem(REFRESH_KEY);
+    sessionStorage.removeItem(REFRESH_KEY);
+    localStorage.removeItem(REFRESH_KEY);
+    if (token) (keep ? localStorage : sessionStorage).setItem(REFRESH_KEY, token);
   } catch {
     /* storage unavailable: stay signed in for this page only */
   }
@@ -75,7 +84,12 @@ export const tokens = {
   },
   clear() {
     accessToken = null;
+    keep = false;
     writeRefresh(null);
+  },
+  /** Call before `set` to remember the sign-in after the app is closed. */
+  staySignedIn(on: boolean) {
+    keep = on;
   },
   hasRefresh: () => Boolean(readRefresh()),
   refresh: () => readRefresh(),
@@ -164,6 +178,6 @@ export const api = {
     request<T>(path, { method: "POST", body, ...extra }),
   patch: <T>(path: string, body: unknown) => request<T>(path, { method: "PATCH", body }),
   put: <T>(path: string, body: unknown) => request<T>(path, { method: "PUT", body }),
-  delete: (path: string) => request<void>(path, { method: "DELETE" }),
+  delete: (path: string, body?: unknown) => request<void>(path, { method: "DELETE", body }),
   refreshAccess,
 };

@@ -63,7 +63,7 @@ def _pct(part, whole):
 
 def strength(params):
     session = _session(params)
-    active = Enrollment.objects.filter(session=session, status=Enrollment.Status.ACTIVE)
+    active = Enrollment.objects.filter(session=session, status__in=Enrollment.IN_CLASS)
     by_section = defaultdict(Counter)
     for section_id, gender, category in active.values_list("section_id", "student__gender", "student__category"):
         by_section[section_id][gender] += 1
@@ -151,7 +151,7 @@ def fee_dues(params):
     session = _session(params)
     invoices = Invoice.objects.filter(session=session).exclude(status=Invoice.Status.CANCELLED).select_related("school_class")
     per_class = defaultdict(lambda: {"students": set(), "with_dues": set(), "billed": Decimal("0"),
-                                     "concession": Decimal("0"), "paid": Decimal("0"), "due": Decimal("0"),
+                                     "concession": Decimal("0"), "late": Decimal("0"), "paid": Decimal("0"), "due": Decimal("0"),
                                      "order": 0})
     for inv in invoices:
         row = per_class[inv.school_class.name]
@@ -159,15 +159,16 @@ def fee_dues(params):
         row["students"].add(inv.student_id)
         row["billed"] += inv.gross_amount
         row["concession"] += inv.concession_amount
+        row["late"] += inv.late_fee
         row["paid"] += inv.amount_paid
         row["due"] += inv.balance
         if inv.balance > 0:
             row["with_dues"].add(inv.student_id)
-    rows = [{"class": name, "students": len(r["students"]), "billed": r["billed"], "concession": r["concession"],
+    rows = [{"class": name, "students": len(r["students"]), "billed": r["billed"], "concession": r["concession"], "late_fee": r["late"],
              "collected": r["paid"], "outstanding": r["due"], "students_with_dues": len(r["with_dues"])}
             for name, r in sorted(per_class.items(), key=lambda kv: kv[1]["order"])]
     columns = [("class", "Class"), ("students", "Students billed"), ("billed", "Billed (Rs)"),
-               ("concession", "Concession (Rs)"), ("collected", "Collected (Rs)"), ("outstanding", "Outstanding (Rs)"),
+               ("concession", "Concession (Rs)"), ("late_fee", "Late fee (Rs)"), ("collected", "Collected (Rs)"), ("outstanding", "Outstanding (Rs)"),
                ("students_with_dues", "Students with dues")]
     return f"Fees by class, {session.name}", columns, rows
 

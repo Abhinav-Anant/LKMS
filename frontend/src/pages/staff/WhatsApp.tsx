@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 
+import { BroadcastPanel } from "@/components/BroadcastPanel";
 import { Field, NativeSelect } from "@/components/Field";
 import { ErrorNote, Panel } from "@/components/Panel";
 import { Badge } from "@/components/ui/badge";
@@ -32,10 +33,12 @@ const STATUS_STYLE: Record<OutgoingMessage["status"], string> = {
 };
 
 export default function WhatsApp() {
+  const { can } = useAuth();
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">WhatsApp</h1>
       <Connection />
+      {can("messaging.send") && <BroadcastPanel />}
       <MessageLog />
       <OptOuts />
     </div>

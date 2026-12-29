@@ -61,6 +61,7 @@ export const ENROLLMENT_STATUS_LABELS: Record<string, string> = {
   active: "Studying",
   promoted: "Promoted",
   detained: "Detained",
+  completed: "Passed out",
   left: "Left school",
 };
 
@@ -123,6 +124,8 @@ export const WEEKDAYS: [number, string][] = [
 export const WHATSAPP_EVENT_LABELS: Record<string, string> = {
   parent_login_code: "Parent sign-in code",
   "fee.reminder": "Fee reminder",
+  "message.custom": "Message to one parent",
+  "message.broadcast": "Class or school message",
   "fee.payment_received": "Payment received",
   "fee.upi_submitted": "UPI details received",
   "fee.upi_rejected": "UPI payment not matched",
@@ -130,6 +133,8 @@ export const WHATSAPP_EVENT_LABELS: Record<string, string> = {
   "admission.status_changed": "Application status",
   "attendance.absent": "Absent today",
   "notice.published": "Notice",
+  "homework.posted": "Homework",
+  "leave.decided": "Leave request",
   "report_card.published": "Report card ready",
   "tc.issued": "TC issued",
 };

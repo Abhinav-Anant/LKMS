@@ -15,6 +15,7 @@ from users.models import User
 def _isolated(settings, tmp_path, request, monkeypatch):
     settings.PRIVATE_MEDIA_ROOT = tmp_path / "private"
     settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "DEFAULT_THROTTLE_CLASSES": []}
+    settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
     from django.core.cache import cache
 
     cache.clear()
