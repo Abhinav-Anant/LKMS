@@ -17,6 +17,7 @@ a sample CBSE school.
 - `docs/LKMS_PLAN.md` – build plan and phase breakdown
 - `docs/ADMISSIONS.md` – how the admission workflow and its API work
 - `docs/FEES.md` – fee setup, invoices, receipts, UPI QR payments and how staff verify them
+- `docs/EXPENSES.md` – the expense book: what the school spends, next to fees received
 - `docs/PORTALS.md` – teacher, parent and admin portals: sign-in, attendance, marks, timetable, notices, users
 - `docs/WHATSAPP.md` – WhatsApp alerts: what is sent, safety limits, opt-outs and server setup
 - `docs/EXAMS.md` – exam terms, report cards, transfer certificates and school-wide reports

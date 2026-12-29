@@ -78,6 +78,11 @@ export function StaffLayout() {
                     Fees
                   </NavLink>
                 )}
+                {can("expenses.view") && (
+                  <NavLink to="/staff/expenses" className={navClass}>
+                    Expenses
+                  </NavLink>
+                )}
                 {can("tc.view") && (
                   <NavLink to="/staff/certificates" className={navClass}>
                     TCs
