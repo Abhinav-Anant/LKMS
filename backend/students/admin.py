@@ -15,7 +15,7 @@ class StudentAdmin(admin.ModelAdmin):
     list_filter = ["status", "gender", "category"]
     search_fields = ["admission_number", "first_name", "last_name"]
     inlines = [StudentGuardianInline]
-    readonly_fields = ["admission_number", "application", "created_at", "updated_at"]
+    readonly_fields = ["admission_number", "is_rte", "application", "created_at", "updated_at"]
 
 
 @admin.register(Guardian)

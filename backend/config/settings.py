@@ -71,6 +71,8 @@ INSTALLED_APPS = [
     "schoolcalendar",
     "homework",
     "expenses",
+    "rte",
+    "udise",
 ]
 
 MIDDLEWARE = [

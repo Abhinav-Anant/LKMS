@@ -46,6 +46,11 @@ CAPABILITIES = {
     "leave.approve": {"admin", "principal"},
     "staff_attendance.manage": {"admin", "principal", "office"},
     "substitutes.manage": {"admin", "principal", "office"},
+    # Student records: RTE seats, UDISE+/APAAR, bonafide certificates
+    "rte.view": {"admin", "principal", "office", "accountant"},
+    "rte.manage": {"admin", "principal", "accountant"},
+    "bonafide.issue": {"admin", "principal", "office"},
+    "bonafide.cancel": {"admin", "principal"},
 }
 
 

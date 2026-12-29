@@ -25,6 +25,9 @@ change it. This list was first written for Lotus Kids School (Rajasthan board); 
 | Fields required on a TC | as listed above | Whether the TC must also show the student's PEN / Shala Darpan ID / Aadhaar, the school's UDISE+ code (printed when set in the school profile), and the counter-signature of the district education officer for some transfers |
 | Low attendance line | 75% | The minimum attendance the school uses for its warnings |
 | Records kept | backups kept for 12 months | How long the school must keep admission registers, TCs and results (the database itself keeps them all; this only affects old backups) |
+| Bonafide certificate, ID card and admission register layouts | standard layouts | The school's own formats (`backend/certificates/`) |
+| APAAR consent form | English, following the Ministry's headings | The current official wording, and whether a Hindi copy is wanted (`backend/udise/forms.py`) |
+| RTE reimbursement | lower of the state amount and the class fee; instalments recorded as claimed | This session's order on the amount and how it is paid (rajpsp portal) |
 
 ## Already done, but worth a look
 

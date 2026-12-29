@@ -45,3 +45,24 @@ class TransferCertificate(models.Model):
 
     def __str__(self):
         return f"TC {self.number or '(not issued)'} {self.student.full_name}"
+
+
+class BonafideCertificate(models.Model):
+    """A certificate that a child studies here, for a bank account, passport, scholarship and so on."""
+
+    student = models.ForeignKey("students.Student", on_delete=models.PROTECT, related_name="bonafide_certificates")
+    number = models.CharField(max_length=30, unique=True)
+    purpose = models.CharField(max_length=150, help_text="e.g. Opening a bank account")
+    issued_on = models.DateField()
+    issued_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
+    details = models.JSONField(default=dict, help_text="Student details as printed, frozen when issued")
+    cancelled_at = models.DateTimeField(null=True, blank=True)
+    cancel_reason = models.CharField(max_length=200, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "bonafide certificate"
+
+    def __str__(self):
+        return f"{self.number} {self.student.full_name}"

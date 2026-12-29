@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import TransferCertificate
+from .models import BonafideCertificate, TransferCertificate
 
 
 class TransferCertificateSerializer(serializers.ModelSerializer):
@@ -59,3 +59,18 @@ class IssueSerializer(serializers.Serializer):
 
 class CancelSerializer(serializers.Serializer):
     reason = serializers.CharField(max_length=200)
+
+
+class BonafideSerializer(serializers.ModelSerializer):
+    student_name = serializers.CharField(source="student.full_name", read_only=True)
+    admission_number = serializers.CharField(source="student.admission_number", read_only=True)
+    class_label = serializers.SerializerMethodField()
+
+    class Meta:
+        model = BonafideCertificate
+        fields = ["id", "student", "student_name", "admission_number", "class_label", "number", "purpose", "issued_on",
+                  "cancelled_at", "cancel_reason"]
+        read_only_fields = ["number", "issued_on", "cancelled_at", "cancel_reason"]
+
+    def get_class_label(self, obj) -> str:
+        return f"{obj.details.get('last_class', '')} {obj.details.get('section', '')}".strip()

@@ -42,6 +42,10 @@ class Student(models.Model):
     photo = models.ImageField(upload_to=RandomPath("student-photos"), storage=get_private_storage, blank=True)
 
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.ACTIVE, db_index=True)
+    is_rte = models.BooleanField(
+        "free seat under RTE", default=False, db_index=True,
+        help_text="Studies free under the Right to Education Act: no fee invoices, late fees or fee reminders",
+    )
     guardians = models.ManyToManyField("Guardian", through="StudentGuardian", related_name="students")
 
     created_at = models.DateTimeField(auto_now_add=True)

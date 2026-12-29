@@ -141,9 +141,12 @@ def generate_invoices(request, installment, class_ids=None):
     existing = set(
         Invoice.objects.filter(installment=installment).exclude(status=Invoice.Status.CANCELLED).values_list("student_id", flat=True)
     )
-    created, skipped_existing, skipped_no_fees = [], 0, 0
+    created, skipped_existing, skipped_no_fees, skipped_rte = [], 0, 0, 0
     for enrollment in enrollments:
         student = enrollment.student
+        if student.is_rte:  # free seat under the RTE Act
+            skipped_rte += 1
+            continue
         if student.pk in existing:
             skipped_existing += 1
             continue
@@ -172,8 +175,10 @@ def generate_invoices(request, installment, class_ids=None):
         created.append(invoice)
 
     audit.record(request, "fees.invoices_generated", installment, created=len(created),
-                 skipped_existing=skipped_existing, skipped_no_fees=skipped_no_fees)
-    return {"created": len(created), "skipped_existing": skipped_existing, "skipped_no_fees": skipped_no_fees}
+                 skipped_existing=skipped_existing, skipped_no_fees=skipped_no_fees,
+                 skipped_rte=skipped_rte)
+    return {"created": len(created), "skipped_existing": skipped_existing, "skipped_no_fees": skipped_no_fees,
+            "skipped_rte": skipped_rte}
 
 
 @transaction.atomic
