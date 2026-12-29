@@ -10,7 +10,9 @@ respects opt-outs and keeps a full send log.
 | When | To | Message |
 | --- | --- | --- |
 | A parent asks for a sign-in code | that number | the 6-digit code (always sent, even to opted-out numbers, also at night) |
-| Fee reminder (`send_fee_reminders`, daily) | the student's main contact | amount, due date, UPI payment link |
+| Fee reminder (`send_fee_reminders`, daily; not for RTE children) | the student's main contact | the child's name, amount, due date, any late fee, UPI payment link |
+| Staff write to one child's parent (student page) | main contact | their text, naming the child |
+| Staff write to classes or the whole school (**WhatsApp** page) | main contact of each child, one message per child | their text, naming the child |
 | Any payment recorded (cash, cheque, approved UPI) | main contact | amount and receipt number |
 | Parent sends UPI details | main contact | "received, the school will check" |
 | UPI details rejected | main contact | the reason |
@@ -21,6 +23,17 @@ respects opt-outs and keeps a full send log.
 | Transfer certificate issued (Phase 5) | main contact | TC number, collect it from the office |
 
 The wording of every message is in `backend/messaging/templates.py`.
+
+## Writing to parents
+
+On a student's page, **WhatsApp message to the parent** sends to that child's main contact (admin, principal,
+office). On the **WhatsApp** page, **Message parents** sends to chosen classes or the whole school (admin,
+principal). Press **Preview** to see how many messages will go and how one reads, then **Send**.
+
+A message opens with "Dear Parent, regarding your ward Mr. Aarav Sharma:" ("Miss" for girls, no title for
+"Other"). Write `{ward}` to place the name yourself instead; `{first_name}` and `{class}` are also filled in.
+Class and school messages wait behind sign-in codes, receipts and absence alerts. A large send takes a while
+(300 messages is about 40 minutes at 8 a minute) and raises the risk of WhatsApp blocking the number.
 
 ## Safety limits
 
@@ -69,5 +82,6 @@ Use a dedicated school number that has been used normally for a while; brand-new
 | `GET /api/v1/whatsapp/status/` | admin, principal, office |
 | `GET /api/v1/whatsapp/qr/`, `POST /api/v1/whatsapp/reconnect/` | admin, principal |
 | `GET /api/v1/whatsapp/messages/` (+ `POST <id>/retry/`) | admin, principal, office |
+| `POST /api/v1/whatsapp/send/` | one student: admin, principal, office; classes or school: admin, principal |
 | `/api/v1/whatsapp/opt-outs/` | admin, principal, office |
 | `GET/PUT /api/v1/parent/whatsapp/` | the signed-in parent |

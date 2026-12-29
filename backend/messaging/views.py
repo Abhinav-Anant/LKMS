@@ -2,16 +2,23 @@ from django.conf import settings
 from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action, api_view, permission_classes
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from core import audit
-from core.permissions import Can, ReadOrManage
+from core.permissions import Can, ReadOrManage, has_capability
 
-from . import outbox, whatsapp
+from . import outbox, send, whatsapp
 from .models import OptOut, OutgoingMessage
-from .serializers import OptOutSerializer, OutgoingMessageSerializer, QrSerializer, WhatsAppStatusSerializer
+from .serializers import (
+    OptOutSerializer,
+    OutgoingMessageSerializer,
+    QrSerializer,
+    SendMessageSerializer,
+    SendResultSerializer,
+    WhatsAppStatusSerializer,
+)
 
 
 @extend_schema(responses=WhatsAppStatusSerializer)
@@ -55,6 +62,21 @@ def reconnect_view(request):
     except whatsapp.WhatsAppError as err:
         raise ValidationError(str(err)) from err
     return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+@extend_schema(request=SendMessageSerializer, responses=SendResultSerializer)
+@api_view(["POST"])
+@permission_classes([IsAuthenticated, Can("messaging.send_student")])
+def send_view(request):
+    """Write to one child's parent, or to the parents of classes, sections or the whole school."""
+    serializer = SendMessageSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    data = serializer.validated_data
+    if data["audience"] != "student" and not has_capability(request.user, "messaging.send"):
+        raise PermissionDenied("Only the principal or admin can message a whole class or the school.")
+    if not data["dry_run"] and not settings.WHATSAPP_ENABLED:
+        raise ValidationError("WhatsApp is switched off, so nothing can be sent.")
+    return Response(SendResultSerializer(send.send(request, **data)).data)
 
 
 class OutgoingMessageViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):

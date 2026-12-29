@@ -11,6 +11,7 @@ import time
 from datetime import datetime, timedelta
 
 from django.conf import settings
+from django.db.models import Case, When
 from django.utils import timezone
 
 from . import templates, whatsapp
@@ -82,8 +83,9 @@ def due_messages(limit):
     qs = OutgoingMessage.objects.filter(status=S.QUEUED, next_attempt_at__lte=now)
     if in_quiet_hours(now):
         qs = qs.filter(kind=OutgoingMessage.Kind.LOGIN)
-    # Sign-in codes first, then oldest first.
-    return list(qs.order_by("kind", "created_at")[:limit]) if limit > 0 else []
+    # Sign-in codes first, whole-class and whole-school messages last, otherwise oldest first.
+    priority = Case(When(kind=OutgoingMessage.Kind.LOGIN, then=0), When(event="message.broadcast", then=2), default=1)
+    return list(qs.order_by(priority, "created_at")[:limit]) if limit > 0 else []
 
 
 SENT, OFFLINE, OTHER = "sent", "offline", "other"

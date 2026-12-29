@@ -69,6 +69,23 @@ which every UPI app can scan. Installs made before this setting existed keep the
 Whether office staff may record cash or cheque payments, and how many days before the due date (and how often
 after it) WhatsApp fee reminders go out, are also in **School settings > Fee payments**.
 
+## Late fees
+
+Set in **School settings > Fee payments**; off until the school chooses a rule.
+
+| Setting | Meaning |
+|---|---|
+| Late fee | Charged once, for every day late, or for every month (30 days) late |
+| Amount | Rupees each time |
+| Days with no late fee | Grace period after the due date |
+| Most on one invoice | Upper limit; 0 means none |
+
+The daily `send_fee_reminders` job adds late fees to overdue invoices and then sends the reminders. A late fee is
+never lowered by the job, so changing the rule does not reduce fees already charged. It is not added while a
+parent's UPI report is waiting to be checked. A payment entered after the day it was received is charged that
+day's late fee. The principal or admin can waive a late fee on the invoice page. RTE children get no late fee and
+no reminders.
+
 ### Scheduled job (cron on the server)
 
 ```
@@ -84,6 +101,6 @@ Reminders include the pay link and go through the notification hook, which only 
 
 ## Not done yet
 
-- Real fee structure, concession rules and late fees: waiting for the school.
+- Real fee structure, concession rules and the late fee rule: waiting for the school.
 - Refunds: done outside LKMS, then reverse the payment here.
 - Parent portal view of fees (Phase 3) and WhatsApp pay links, reminders and receipts (Phase 4).

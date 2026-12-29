@@ -36,6 +36,8 @@ CAPABILITIES = {
     # Phase 4: WhatsApp
     "messaging.view": {"admin", "principal", "office"},
     "messaging.manage": {"admin", "principal"},
+    "messaging.send_student": {"admin", "principal", "office"},
+    "messaging.send": {"admin", "principal"},
     # Phase 5: transfer certificates and backups
     "tc.view": {"admin", "principal", "office"},
     "tc.request": {"admin", "principal", "office"},

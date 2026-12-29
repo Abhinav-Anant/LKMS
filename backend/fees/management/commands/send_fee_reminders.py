@@ -11,7 +11,7 @@ from django.utils import timezone
 
 from core.models import SchoolProfile
 from core.notify import notify
-from fees import upi
+from fees import late, upi
 from fees.models import Invoice
 
 
@@ -26,10 +26,11 @@ class Command(BaseCommand):
         school = SchoolProfile.get()
         days_before = options["days_before"] if options["days_before"] is not None else school.fee_reminder_days_before
         every = options["every"] if options["every"] is not None else school.fee_reminder_every_days
+        charged = late.apply_late_fees()
         now = timezone.now()
         today = timezone.localdate()
         invoices = (
-            Invoice.objects.filter(status__in=[Invoice.Status.UNPAID, Invoice.Status.PARTLY_PAID])
+            Invoice.objects.filter(status__in=[Invoice.Status.UNPAID, Invoice.Status.PARTLY_PAID], student__is_rte=False)
             .filter(due_date__lte=today + timedelta(days=days_before))
             .filter(Q(last_reminder_at__isnull=True) | Q(last_reminder_at__lt=now - timedelta(days=every)))
             .select_related("student")
@@ -38,9 +39,9 @@ class Command(BaseCommand):
         for invoice in invoices:
             notify(
                 "fee.reminder", student=invoice.student, invoice=invoice.number, balance=invoice.balance,
-                due_date=invoice.due_date, overdue=invoice.due_date < today, pay_link=upi.pay_link(invoice),
+                due_date=invoice.due_date, overdue=invoice.due_date < today, pay_link=upi.pay_link(invoice), late_fee=invoice.late_fee,
             )
             invoice.last_reminder_at = now
             invoice.save(update_fields=["last_reminder_at"])
             sent += 1
-        self.stdout.write(f"Queued {sent} fee reminders.")
+        self.stdout.write(f"Added late fees to {charged} invoices. Queued {sent} fee reminders.")

@@ -1,5 +1,8 @@
 from rest_framework import serializers
 
+from academics.models import SchoolClass, Section
+from students.models import Student
+
 from .models import OptOut, OutgoingMessage
 
 
@@ -52,6 +55,30 @@ class WhatsAppStatusSerializer(serializers.Serializer):
 
 class QrSerializer(serializers.Serializer):
     qr = serializers.CharField(allow_null=True)
+
+
+class SendMessageSerializer(serializers.Serializer):
+    audience = serializers.ChoiceField(choices=["student", "classes", "sections", "school"])
+    message = serializers.CharField(max_length=1000)
+    student = serializers.PrimaryKeyRelatedField(queryset=Student.objects.all(), required=False)
+    classes = serializers.PrimaryKeyRelatedField(queryset=SchoolClass.objects.all(), many=True, required=False)
+    sections = serializers.PrimaryKeyRelatedField(queryset=Section.objects.all(), many=True, required=False)
+    dry_run = serializers.BooleanField(required=False, default=False)
+
+    def validate(self, attrs):
+        need = {"student": "student", "classes": "classes", "sections": "sections"}.get(attrs["audience"])
+        if need and not attrs.get(need):
+            raise serializers.ValidationError({need: "Choose who to send to."})
+        return attrs
+
+
+class SendResultSerializer(serializers.Serializer):
+    recipients = serializers.IntegerField()
+    queued = serializers.IntegerField()
+    no_phone = serializers.IntegerField()
+    opted_out = serializers.IntegerField()
+    sample = serializers.CharField(allow_blank=True)
+    minutes = serializers.IntegerField()
 
 
 class AlertsPreferenceSerializer(serializers.Serializer):

@@ -335,6 +335,7 @@ export interface InvoiceListItem {
   due_date: string;
   gross_amount: Money;
   concession_amount: Money;
+  late_fee: Money;
   net_amount: Money;
   amount_paid: Money;
   balance: Money;
@@ -342,6 +343,7 @@ export interface InvoiceListItem {
 }
 
 export interface InvoiceDetail extends InvoiceListItem {
+  late_fee_waived: boolean;
   session: number;
   session_name: string;
   cancel_reason: string;
@@ -388,6 +390,7 @@ export interface PublicInvoice {
   lines: InvoiceLine[];
   gross_amount: Money;
   concession_amount: Money;
+  late_fee: Money;
   net_amount: Money;
   amount_paid: Money;
   balance: Money;
@@ -919,4 +922,13 @@ export interface ExpenseSummary {
   difference: string;
   by_category: { category: number; label: string; total: string }[];
   by_mode: { mode: string; label: string; total: string }[];
+}
+
+export interface SendResult {
+  recipients: number;
+  queued: number;
+  no_phone: number;
+  opted_out: number;
+  sample: string;
+  minutes: number;
 }
