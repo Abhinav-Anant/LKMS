@@ -23,7 +23,7 @@ def _current_enrollments(request):
     session = AcademicSession.current()
     if session is None:
         raise ValidationError({"session": "No current session is set."})
-    qs = Enrollment.objects.filter(session=session, status=Enrollment.Status.ACTIVE)
+    qs = Enrollment.objects.filter(session=session, status__in=Enrollment.IN_CLASS)
     for param, lookup in (("section", "section_id"), ("school_class", "section__school_class_id"), ("student", "student_id")):
         value = request.query_params.get(param)
         if value:

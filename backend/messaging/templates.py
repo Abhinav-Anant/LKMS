@@ -127,7 +127,7 @@ def homework_posted(ctx):
     body = post.body if len(post.body) <= 700 else post.body[:700].rsplit(" ", 1)[0] + "…"
     heading = f"{post.subject.name} {post.kind}" if post.subject else post.get_kind_display().lower()
     due = f"\nDue: {_date(post.due_date)}" if post.due_date else ""
-    enrollments = post.section.enrollments.filter(status="active").select_related("student")
+    enrollments = post.section.enrollments.filter(status__in=post.section.enrollments.model.IN_CLASS).select_related("student")
     messages = []
     for e in enrollments:
         messages += _about(e.student, f"{heading} for {e.student.full_name} ({_date(post.date)})\n\n"

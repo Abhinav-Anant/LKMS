@@ -23,7 +23,7 @@ from .services import snapshot
 @transaction.atomic
 def issue(student, purpose, user):
     session = AcademicSession.current()
-    enrollment = (Enrollment.objects.filter(student=student, session=session, status=Enrollment.Status.ACTIVE)
+    enrollment = (Enrollment.objects.filter(student=student, session=session, status__in=Enrollment.IN_CLASS)
                   .select_related("section__school_class").first())
     if student.status != student.Status.ACTIVE or enrollment is None:
         raise ValueError("A bonafide certificate can only be given to a child studying in the current session.")

@@ -11,7 +11,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Table, TableStyle
 
-from academics.models import Enrollment
+from academics.models import AcademicSession, Enrollment
 from core.models import SchoolProfile
 from students.models import Student
 
@@ -40,9 +40,13 @@ def rows(students=None):
     )
     students.sort(key=lambda s: _natural(s.admission_number))
     last = {}
+    # A child promoted early already has a place in a session yet to start; that is not a class they have sat in.
+    current = AcademicSession.current()
+    started = max(timezone.localdate(), current.start_date) if current else timezone.localdate()
     for e in (Enrollment.objects.filter(student__in=students).select_related("section__school_class", "session")
               .order_by("session__start_date")):
-        last[e.student_id] = e
+        if e.session.start_date <= started or e.student_id not in last:
+            last[e.student_id] = e
     tcs = {t.student_id: t for t in TransferCertificate.objects.filter(student__in=students, status="issued")}
     table = []
     for s in students:

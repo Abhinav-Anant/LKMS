@@ -21,8 +21,8 @@ from .models import OptOut, OutgoingMessage
 def recipients(audience, student=None, classes=(), sections=()):
     if audience == "student":
         return [student]
-    enrolled = Enrollment.objects.filter(session__is_current=True, status=Enrollment.Status.ACTIVE,
-                                         student__status=Student.Status.ACTIVE)
+    enrolled = Enrollment.objects.filter(session__is_current=True, status__in=Enrollment.IN_CLASS,
+                                         student__status__in=[Student.Status.ACTIVE, Student.Status.ALUMNI])
     if audience == "classes":
         enrolled = enrolled.filter(section__school_class__in=classes)
     elif audience == "sections":

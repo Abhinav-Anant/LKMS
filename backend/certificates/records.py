@@ -15,6 +15,7 @@ from core import audit, sheets
 from core.models import SchoolProfile
 from core.permissions import Can, ReadOrManage, has_capability
 from exams.views import PDF, pdf_download
+from students.models import Student
 
 from . import bonafide, idcards, register
 from .models import BonafideCertificate
@@ -90,7 +91,7 @@ class IdCardsView(APIView):
     @extend_schema(responses=PDF)
     def get(self, request):
         session = AcademicSession.current()
-        qs = Enrollment.objects.filter(session=session, status=Enrollment.Status.ACTIVE)
+        qs = Enrollment.objects.filter(session=session, status__in=Enrollment.IN_CLASS, student__status=Student.Status.ACTIVE)
         chosen = {name: _id(request, name) for name in ("student", "section", "school_class")}
         lookups = {"student": "student_id", "section": "section_id", "school_class": "section__school_class_id"}
         filters = {lookups[name]: value for name, value in chosen.items() if value}

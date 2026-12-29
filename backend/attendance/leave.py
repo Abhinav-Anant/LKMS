@@ -22,7 +22,7 @@ S = LeaveRequest.Status
 
 def enrollment_of(leave):
     return (
-        Enrollment.objects.filter(student=leave.student_id, session__is_current=True, status=Enrollment.Status.ACTIVE)
+        Enrollment.objects.filter(student=leave.student_id, session__is_current=True, status__in=Enrollment.IN_CLASS)
         .select_related("section__school_class", "section__session")
         .first()
     )
@@ -72,7 +72,7 @@ def visible_to(user):
     """Requests of current students that this staff member may see."""
     # One filter() call, so every condition applies to the same (current) enrollment.
     current = {"student__enrollments__session__is_current": True,
-               "student__enrollments__status": Enrollment.Status.ACTIVE}
+               "student__enrollments__status__in": Enrollment.IN_CLASS}
     if not (sees_all(user) or user.role == "office"):
         current["student__enrollments__section__class_teacher"] = user
     return LeaveRequest.objects.filter(**current).select_related("student", "requested_by", "decided_by")
