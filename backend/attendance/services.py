@@ -6,8 +6,11 @@ from academics.models import Enrollment
 from academics.scope import can_take_attendance, sees_all
 from core import audit
 from core.notify import notify
+from staffing.services import stands_in_for_class_teacher
+from schoolcalendar.services import SUNDAY, holiday_on
 from students.models import Student
 
+from .leave import students_on_leave
 from .models import AttendanceRecord
 
 # Teachers may correct attendance up to this many days back; admin and principal any day.
@@ -23,8 +26,13 @@ def roster(section):
     )
 
 
+def may_mark(user, section, day):
+    """The class teacher, admin or principal, or the substitute standing in for an absent class teacher."""
+    return can_take_attendance(user, section) or stands_in_for_class_teacher(user, section, day)
+
+
 def can_edit(user, section, day):
-    if not can_take_attendance(user, section):
+    if not may_mark(user, section, day):
         return False
     today = timezone.localdate()
     if day > today or not (section.session.start_date <= day <= section.session.end_date):
@@ -38,14 +46,17 @@ def check_date(section, day):
         raise ValidationError({"date": "Attendance cannot be marked for a future date."})
     if not (section.session.start_date <= day <= section.session.end_date):
         raise ValidationError({"date": "Date is outside this section's session."})
-    if day.weekday() == 6:
+    if day.weekday() == SUNDAY:
         raise ValidationError({"date": "Sunday is not a school day."})
+    holiday = holiday_on(day)
+    if holiday:
+        raise ValidationError({"date": f"{holiday.title} is a holiday, so there is no attendance."})
 
 
 @transaction.atomic
 def mark(request, section, day, rows):
     check_date(section, day)
-    if not can_take_attendance(request.user, section):
+    if not may_mark(request.user, section, day):
         raise PermissionDenied("Only the class teacher can mark attendance for this section.")
     if not can_edit(request.user, section, day):
         raise PermissionDenied(f"Attendance older than {TEACHER_EDIT_DAYS} days can only be changed by the principal.")
@@ -73,7 +84,8 @@ def mark(request, section, day, rows):
     audit.record(request, "attendance.marked", section, date=day.isoformat(), changed=changed, rows=len(rows))
     # Tell parents the same day only; corrections to earlier days stay quiet.
     if day == timezone.localdate():
-        for student in Student.objects.filter(pk__in=newly_absent):
+        on_leave = students_on_leave(day, newly_absent)
+        for student in Student.objects.filter(pk__in=set(newly_absent) - on_leave):
             notify("attendance.absent", student=student, date=day)
     return changed
 

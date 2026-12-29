@@ -16,6 +16,10 @@ import Reports from "@/pages/staff/Reports";
 import Children from "@/pages/parent/Children";
 import ParentLogin from "@/pages/parent/Login";
 import ParentNotices from "@/pages/parent/Notices";
+import ParentCalendar from "@/pages/parent/Calendar";
+import Calendar from "@/pages/staff/Calendar";
+import StudentLeave from "@/pages/staff/StudentLeave";
+import Homework from "@/pages/staff/teaching/Homework";
 import { ParentLayout } from "@/pages/parent/ParentLayout";
 import Pay from "@/pages/public/Pay";
 import Track from "@/pages/public/Track";
@@ -39,6 +43,7 @@ import StudentDetail from "@/pages/staff/StudentDetail";
 import Students from "@/pages/staff/Students";
 import StudentImport from "@/pages/staff/StudentImport";
 import WhatsApp from "@/pages/staff/WhatsApp";
+import Team from "@/pages/staff/team/Team";
 import Attendance from "@/pages/staff/teaching/Attendance";
 import Marks from "@/pages/staff/teaching/Marks";
 import MarksEntry from "@/pages/staff/teaching/MarksEntry";
@@ -68,6 +73,7 @@ export default function App() {
               <Route index element={<Children />} />
               <Route path="children/:id" element={<ChildDetail />} />
               <Route path="notices" element={<ParentNotices />} />
+              <Route path="calendar" element={<ParentCalendar />} />
             </Route>
             <Route path="/staff/login" element={<Login />} />
             <Route path="/staff" element={<StaffLayout />}>
@@ -87,6 +93,9 @@ export default function App() {
               <Route path="classes" element={<MyClasses />} />
               <Route path="classes/:sectionId/attendance" element={<Attendance />} />
               <Route path="classes/:sectionId/marks" element={<Marks />} />
+              <Route path="classes/:sectionId/homework" element={<Homework />} />
+              <Route path="calendar" element={<Calendar />} />
+              <Route path="student-leave" element={<StudentLeave />} />
               <Route path="assessments/:id" element={<MarksEntry />} />
               <Route path="notices" element={<Notices />} />
               <Route path="setup" element={<Setup />} />
@@ -99,6 +108,7 @@ export default function App() {
               <Route path="exams/:termId/sections/:sectionId" element={<Results />} />
               <Route path="certificates" element={<Certificates />} />
               <Route path="reports" element={<Reports />} />
+              <Route path="team" element={<Team />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>

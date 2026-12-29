@@ -32,12 +32,24 @@ Parent accounts have no password and cannot use the staff sign-in or any staff p
 
 - **Attendance:** the class teacher marks each child Present, Absent, Late or On leave for the day
   (*Mark the rest present* fills in the rest). Teachers can correct up to 7 days back; older days and other
-  classes need the principal. No future dates, no Sundays. Subject teachers can view the register but not change it.
+  classes need the principal. No future dates, no Sundays, no holidays. Subject teachers can view the register but not change it.
   *Monthly summary* shows each child's totals; late counts as present, under 75% is shown in red.
 - **Tests and marks:** a subject teacher creates a test (name, date, maximum marks) for a subject they teach in that
   section and enters marks, absences and remarks. Marks stay a draft until **Show to parents**. After that only the
   principal can change or withdraw them. The class teacher can see every subject's tests for their class.
 - **Notices:** teachers post to parents of their own classes.
+- **Homework and diary:** from **My classes**, the class teacher posts for the whole class or any subject; a subject
+  teacher posts for their own subject. Parents see the last 60 days. Ticking *Also send to parents on WhatsApp* sends
+  one message per child, once, within the usual quiet hours and daily limit.
+- **Student leave:** parents' requests. The class teacher (or principal, administrator) approves or declines; the
+  office can see them. Approved days are pre-filled as *On leave* on the register, days already marked absent change
+  to leave, and no "absent" message goes out for them. The parent gets the answer on WhatsApp.
+
+## School calendar
+
+**Calendar** holds holidays and events. Office, principal and administrator add them; all staff and parents see them.
+Sunday is always off and needs no entry. Attendance cannot be marked on a holiday. A holiday can be marked
+*for students only*. Code that needs working days should use `schoolcalendar.services`.
 
 ## Parents
 
@@ -48,6 +60,11 @@ After signing in, a parent sees each child, and for each child:
   receipts to download.
 - **Marks** that teachers have shown to parents.
 - **Timetable** for the child's class.
+- **Homework** and class diary notes.
+- **Leave:** ask for leave (up to 30 days at a time, a sick day can be reported up to 7 days late), see the answer,
+  and cancel a request that is still waiting or has not started.
+
+**Holidays** lists the school calendar.
 
 **Notices** shows school-wide notices for parents and notices for their children's classes.
 
@@ -100,5 +117,6 @@ and the 75% attendance warning are also guesses.
 | Attendance | `GET/POST /api/v1/attendance/sheet/?section=&date=`, `GET /api/v1/attendance/month/?section=&month=` |
 | Marks | `/api/v1/assessments/` (+ `marks/`, `publish/`, `unpublish/`) |
 | Notices | `/api/v1/notices/` |
-| Parent portal | `/api/v1/parent/children/`, `children/<id>/attendance/`, `fees/`, `receipts/<payment>/`, `marks/`, `timetable/`, `/api/v1/parent/notices/` |
+| Calendar, homework, leave | `/api/v1/calendar/`, `/api/v1/homework/`, `/api/v1/attendance/leave/` (+ `decide/`) |
+| Parent portal | `/api/v1/parent/children/`, `children/<id>/attendance/`, `fees/`, `receipts/<payment>/`, `marks/`, `timetable/`, `homework/`, `leave/`, `/api/v1/parent/calendar/`, `/api/v1/parent/notices/` |
 | Reports | `GET /api/v1/reports/dashboard/` |

@@ -67,6 +67,9 @@ INSTALLED_APPS = [
     "messaging",
     "exams",
     "certificates",
+    "staffing",
+    "schoolcalendar",
+    "homework",
 ]
 
 MIDDLEWARE = [

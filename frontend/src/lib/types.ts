@@ -519,6 +519,7 @@ export interface AttendanceSheet {
     admission_number: string;
     status: AttendanceStatus | null;
     note: string;
+    on_approved_leave: boolean;
   }[];
 }
 
@@ -835,4 +836,50 @@ export interface BackupStatus {
   offsite_copy: boolean;
   retention: { daily: number; weekly: number; monthly: number };
   backups: { name: string; size: number; taken_at: string }[];
+}
+
+export interface CalendarEntry {
+  id: number;
+  title: string;
+  kind: "holiday" | "event";
+  kind_label: string;
+  start_date: string;
+  end_date: string;
+  students_only: boolean;
+  description: string;
+}
+
+export interface ParentHomework {
+  id: number;
+  kind: "homework" | "diary";
+  kind_label: string;
+  subject_name: string | null;
+  date: string;
+  title: string;
+  body: string;
+  due_date: string | null;
+}
+
+export interface HomeworkPost extends ParentHomework {
+  section: number;
+  whatsapp_queued_at: string | null;
+  created_by: number | null;
+  created_by_name: string | null;
+}
+
+export interface LeaveRequest {
+  id: number;
+  start_date: string;
+  end_date: string;
+  reason: string;
+  status: "pending" | "approved" | "rejected" | "cancelled";
+  status_label: string;
+  decision_note: string;
+}
+
+export interface StaffLeaveRequest extends LeaveRequest {
+  student_name: string;
+  class_label: string | null;
+  decided_by_name: string | null;
+  can_decide: boolean;
 }
