@@ -1,5 +1,6 @@
 import { LogOut } from "lucide-react";
-import { Link, NavLink, Navigate, Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, NavLink, Navigate, Outlet, useNavigate } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
@@ -13,6 +14,16 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 export function ParentLayout() {
   const { user, loading, signOut } = useAuth();
   const school = useBranding();
+  const navigate = useNavigate();
+  // A tapped notification asks the open app to show its page (public/sw.js).
+  useEffect(() => {
+    if (!("serviceWorker" in navigator)) return;
+    const open = (e: MessageEvent) => {
+      if (e.data?.type === "open") navigate(e.data.url);
+    };
+    navigator.serviceWorker.addEventListener("message", open);
+    return () => navigator.serviceWorker.removeEventListener("message", open);
+  }, [navigate]);
   if (loading) return <p className="p-8 text-muted-foreground">Loading…</p>;
   if (!user) return <Navigate to="/parent/login" replace />;
   if (user.role !== "parent") return <Navigate to="/staff" replace />;

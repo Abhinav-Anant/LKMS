@@ -23,3 +23,10 @@ npm run build
 echo
 echo "Done. Now restart the services:"
 echo "  sudo systemctl restart lkms-web lkms-whatsapp-sender"
+if [ -f /etc/systemd/system/lkms-push-sender.service ]; then
+  echo "  sudo systemctl restart lkms-push-sender"
+else
+  echo "Once only, to turn on app notifications for parents:"
+  echo "  sudo cp /srv/lkms/deploy/lkms-push-sender.service /etc/systemd/system/"
+  echo "  sudo systemctl daemon-reload && sudo systemctl enable --now lkms-push-sender"
+fi

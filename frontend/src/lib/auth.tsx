@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { api, tokens } from "./api";
+import { isStandalone } from "./pwa";
+import { disablePush } from "./push";
 import type { Me } from "./types";
 
 export interface TokenPair {
@@ -42,6 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn = useCallback(async (username: string, password: string) => {
+    tokens.staySignedIn(false); // never inherit a parent's choice
     const data = await api.post<TokenPair>(
       "/auth/login/",
       { username, password },
@@ -53,6 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const acceptTokens = useCallback((data: TokenPair) => {
+    tokens.staySignedIn(data.user.role === "parent" && isStandalone());
     tokens.set(data.access, data.refresh);
     setUser(data.user);
     return data.user;
@@ -63,6 +67,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    // Someone signing out should stop getting this account's notifications on the device.
+    if (user?.role === "parent") await disablePush().catch(() => {});
     const refresh = tokens.refresh();
     try {
       if (refresh) await api.post("/auth/logout/", { refresh });
@@ -70,7 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       tokens.clear();
       setUser(null);
     }
-  }, []);
+  }, [user]);
 
   const value = useMemo<AuthState>(
     () => ({ user, loading, signIn, acceptTokens, reload, signOut, can: (c) => Boolean(user?.capabilities.includes(c)) }),
