@@ -28,8 +28,8 @@ from exams.views import PDF, pdf_download
 from fees import upi
 from fees.models import Invoice, Payment
 from fees.views import pdf_response
-from homework.serializers import ParentHomeworkSerializer
-from homework.views import parent_homework
+from homework import parent as homework_diary
+from homework.views import attachment_response
 from messaging.models import OptOut
 from messaging.serializers import AlertsPreferenceSerializer
 from notices.serializers import ParentNoticeSerializer
@@ -219,12 +219,42 @@ def whatsapp_alerts(request):
     return Response({"whatsapp_alerts": not OptOut.objects.filter(phone=phone).exists()})
 
 
-@extend_schema(responses=ParentHomeworkSerializer(many=True))
+@extend_schema(
+    parameters=[OpenApiParameter(n, OpenApiTypes.STR, required=False) for n in ("month", "subject", "search", "post", "page")],
+    responses=OpenApiTypes.OBJECT,
+)
 @api_view(["GET"])
 @permission_classes(PARENT)
 def child_homework(request, pk):
-    e = my_child(request.user, pk).current_enrollment()
-    return Response(ParentHomeworkSerializer(parent_homework(e.section) if e else [], many=True).data)
+    return Response(homework_diary.diary(my_child(request.user, pk), request.query_params))
+
+
+@extend_schema(request=homework_diary.SeenSerializer, responses={204: None})
+@api_view(["POST"])
+@permission_classes(PARENT)
+def child_homework_seen(request, pk):
+    data = homework_diary.SeenSerializer(data=request.data)
+    data.is_valid(raise_exception=True)
+    homework_diary.mark_seen(my_child(request.user, pk), data.validated_data["ids"])
+    return Response(status=204)
+
+
+@extend_schema(request=homework_diary.QuestionSerializer, responses={204: None})
+@api_view(["POST"])
+@permission_classes(PARENT)
+def child_homework_message(request, pk, post_id):
+    data = homework_diary.QuestionSerializer(data=request.data)
+    data.is_valid(raise_exception=True)
+    homework_diary.ask(my_child(request.user, pk), post_id, request.user, data.validated_data["text"])
+    return Response(status=204)
+
+
+@extend_schema(responses={(200, "application/octet-stream"): OpenApiTypes.BINARY})
+@api_view(["GET"])
+@permission_classes(PARENT)
+def child_homework_file(request, pk, post_id, attachment_id):
+    child = my_child(request.user, pk)
+    return attachment_response(homework_diary.attachment_for(child, post_id, attachment_id))
 
 
 @extend_schema(methods=["GET"], responses=LeaveRequestSerializer(many=True))

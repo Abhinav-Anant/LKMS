@@ -863,10 +863,64 @@ export interface ParentHomework {
   title: string;
   body: string;
   due_date: string | null;
+  attachments: HomeworkFile[];
+}
+
+export interface HomeworkFile {
+  id: number;
+  name: string;
+  content_type: string;
+}
+
+export type HomeworkStatus = "" | "done" | "incomplete" | "not_done" | "excused";
+
+export interface HomeworkMessage {
+  id: number;
+  from_parent: boolean;
+  text: string;
+  created_at: string;
+}
+
+export interface ChildHomework extends ParentHomework {
+  status: HomeworkStatus;
+  comment: string;
+  messages: HomeworkMessage[];
+}
+
+export interface ChildHomeworkPage {
+  count: number;
+  has_more: boolean;
+  results: ChildHomework[];
+  summary: { month: string; done: number; incomplete: number; not_done: number; excused: number };
+  subjects: { id: number; name: string }[];
+}
+
+export interface HomeworkRegisterRow {
+  student: number;
+  name: string;
+  roll_number: number | null;
+  status: HomeworkStatus;
+  comment: string;
+  seen_at: string | null;
+  awaiting_reply: boolean;
+  messages: HomeworkMessage[];
+}
+
+export interface HomeworkOverview {
+  from: string;
+  to: string;
+  sections: { id: number; label: string; posts: number; last_posted: string | null }[];
+  students: { student: number; name: string; class_label: string; not_done: number; incomplete: number; marked: number }[];
 }
 
 export interface HomeworkPost extends ParentHomework {
   section: number;
+  done_count: number;
+  incomplete_count: number;
+  not_done_count: number;
+  seen_count: number;
+  question_count: number;
+  can_mark: boolean;
   whatsapp_queued_at: string | null;
   created_by: number | null;
   created_by_name: string | null;

@@ -40,6 +40,7 @@ interface Settings {
   upi_id: string;
   upi_name: string;
   office_can_collect_fees: boolean;
+  homework_evening_summary: boolean;
   captcha_enabled: boolean;
   fee_reminder_days_before: number;
   fee_reminder_every_days: number;
@@ -208,6 +209,21 @@ export default function SchoolSettings() {
             <Input {...text("next_admission_number")} type="number" min={1} />
           </Field>
         </div>
+      </Panel>
+
+      <Panel title="Homework notifications">
+        <label className="flex items-start gap-2 text-sm">
+          <input
+            type="checkbox"
+            className="mt-1 h-4 w-4"
+            checked={form.homework_evening_summary}
+            onChange={(e) => setForm({ ...form, homework_evening_summary: e.target.checked })}
+          />
+          <span>
+            Send parents one homework notification at 5 PM, instead of one for each post
+            <span className="block text-muted-foreground">Homework posted after 5 PM is sent at once.</span>
+          </span>
+        </label>
       </Panel>
 
       <Panel title="Fee payments">

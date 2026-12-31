@@ -31,7 +31,7 @@ def test_homework_reaches_each_parent_once_on_whatsapp_and_in_the_portal(school,
     teacher.patch(f"/api/v1/homework/{made.data['id']}/", {"title": "Read page 5"}, format="json")
     assert OutgoingMessage.objects.filter(event="homework.posted").count() == 2
     seen = parent_client().get(f"/api/v1/parent/children/{school['students'][0].pk}/homework/")
-    assert [h["title"] for h in seen.data] == ["Read page 5"]
+    assert [h["title"] for h in seen.data["results"]] == ["Read page 5"]
 
 
 def test_no_whatsapp_unless_the_teacher_asks(school, settings):

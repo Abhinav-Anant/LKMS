@@ -105,6 +105,13 @@ export function todayISO(): string {
   return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 }
 
+export const HOMEWORK_STATUS: Record<string, { label: string; style: string }> = {
+  done: { label: "Done", style: "bg-green-100 text-green-900" },
+  incomplete: { label: "Incomplete", style: "bg-amber-100 text-amber-900" },
+  not_done: { label: "Not done", style: "bg-red-100 text-red-900" },
+  excused: { label: "Excused", style: "bg-slate-200 text-slate-900" },
+};
+
 export const ATTENDANCE_LABELS: Record<string, string> = {
   present: "Present",
   absent: "Absent",

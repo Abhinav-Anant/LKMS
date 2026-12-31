@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 
-import { HomeworkItem } from "@/components/HomeworkItem";
+import { HomeworkTab } from "@/pages/parent/HomeworkTab";
 import { LeaveTab } from "@/pages/parent/LeaveTab";
 import { ErrorNote, Panel } from "@/components/Panel";
 import { TimetableGrid } from "@/components/TimetableGrid";
@@ -13,7 +13,7 @@ import { toast } from "@/hooks/use-toast";
 import { api } from "@/lib/api";
 import { useChildren } from "@/lib/parent";
 import { ATTENDANCE_LABELS, formatDate, formatMoney, todayISO } from "@/lib/labels";
-import type { ChildAttendance, ChildFees, ChildMark, ParentHomework, ParentReportCard, TimetableEntry } from "@/lib/types";
+import type { ChildAttendance, ChildFees, ChildMark, ParentReportCard, TimetableEntry } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { openPdf } from "@/pages/staff/fees/receipt";
 
@@ -233,18 +233,5 @@ function ReportCardsTab({ id }: { id: string }) {
         ))}
       </ul>
     </Panel>
-  );
-}
-
-function HomeworkTab({ id }: { id: string }) {
-  const data = useQuery({ queryKey: ["parent-homework", id], queryFn: () => api.get<ParentHomework[]>(`/parent/children/${id}/homework/`) });
-  return (
-    <div className="space-y-3">
-      <ErrorNote error={data.error} />
-      {data.data?.length === 0 && <p className="rounded-lg border bg-background p-6 text-muted-foreground">No homework or diary notes yet.</p>}
-      <ul className="space-y-3">
-        {data.data?.map((post) => <HomeworkItem key={post.id} post={post} />)}
-      </ul>
-    </div>
   );
 }

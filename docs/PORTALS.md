@@ -39,8 +39,18 @@ Parent accounts have no password and cannot use the staff sign-in or any staff p
   principal can change or withdraw them. The class teacher can see every subject's tests for their class.
 - **Notices:** teachers post to parents of their own classes.
 - **Homework and diary:** from **My classes**, the class teacher posts for the whole class or any subject; a subject
-  teacher posts for their own subject. Parents see the last 60 days. Ticking *Also send to parents on WhatsApp* sends
-  one message per child, once, within the usual quiet hours and daily limit.
+  teacher posts for their own subject. Up to 5 photos or PDFs can be attached. Every post notifies parents who use
+  the app. Ticking *Also send to parents on WhatsApp* also sends one message per child, once, within the usual quiet
+  hours and daily limit. Old posts can be searched by words and dates.
+- **Checking homework:** *Check homework* marks each child Done, Incomplete, Not done or Excused, with a comment.
+  Parents are alerted in the app (not WhatsApp) for Incomplete, Not done and new comments. The list shows whose
+  parents have seen the post. Parents' questions appear on **My classes** and are answered on the post. The post's
+  author, the class teacher, that subject's teacher, the principal and the administrator may mark and reply. Once
+  children are marked, only the principal or administrator can delete the post.
+- **Homework summary** (principal, administrator, office): **Homework** shows what each class was given and which
+  children often miss it.
+- **Evening notification:** *School settings > Homework notifications* replaces the notification for each post with
+  one at 5 PM. Posts made after 5 PM go at once. The `lkms-push-sender` service sends it.
 - **Student leave:** parents' requests. The class teacher (or principal, administrator) approves or declines; the
   office can see them. Approved days are pre-filled as *On leave* on the register, days already marked absent change
   to leave, and no "absent" message goes out for them. The parent gets the answer on WhatsApp.
@@ -60,7 +70,8 @@ After signing in, a parent sees each child, and for each child:
   receipts to download.
 - **Marks** that teachers have shown to parents.
 - **Timetable** for the child's class.
-- **Homework** and class diary notes.
+- **Homework** and class diary notes: the full history by month, subject or words, attached files, whether it was
+  done, the teacher's comment, the month's total, and questions to the teacher.
 - **Leave:** ask for leave (up to 30 days at a time, a sick day can be reported up to 7 days late), see the answer,
   and cancel a request that is still waiting or has not started.
 
@@ -117,7 +128,7 @@ and the 75% attendance warning are also guesses.
 | Attendance | `GET/POST /api/v1/attendance/sheet/?section=&date=`, `GET /api/v1/attendance/month/?section=&month=` |
 | Marks | `/api/v1/assessments/` (+ `marks/`, `publish/`, `unpublish/`) |
 | Notices | `/api/v1/notices/` |
-| Calendar, homework, leave | `/api/v1/calendar/`, `/api/v1/homework/`, `/api/v1/attendance/leave/` (+ `decide/`) |
+| Calendar, homework, leave | `/api/v1/calendar/`, `/api/v1/homework/` (+ `register/`, `reply/`, `attachments/`, `questions/`, `overview/`), `/api/v1/attendance/leave/` (+ `decide/`) |
 | Parent portal | `/api/v1/parent/children/`, `children/<id>/attendance/`, `fees/`, `receipts/<payment>/`, `marks/`, `timetable/`, `homework/`, `leave/`, `/api/v1/parent/calendar/`, `/api/v1/parent/notices/` |
 | Reports | `GET /api/v1/reports/dashboard/` |
 
@@ -128,6 +139,7 @@ Parents can install the portal as an app and get the school's messages as notifi
 - **Android:** open `/parent` in Chrome, sign in, tap **Install app**, then **Turn notifications on**.
 - **iPhone or iPad (iOS 16.4+):** open `/parent` in Safari, **Share → Add to Home Screen**, open the new icon, sign in, turn notifications on.
 - The app's name, colour and icon come from School setup (name, brand colour, logo).
+- Homework notifications are sent to the app for every post, whether or not it goes on WhatsApp.
 - Every WhatsApp alert is copied to the parent's devices, even if they opted out of WhatsApp. Sign-in codes are not.
   Quiet hours apply. Signing out stops notifications on that device.
 - Needs HTTPS and the `lkms-push-sender` service (`deploy/lkms-push-sender.service`). No keys to set up.

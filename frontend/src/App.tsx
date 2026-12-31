@@ -22,6 +22,7 @@ import ParentCalendar from "@/pages/parent/Calendar";
 import Calendar from "@/pages/staff/Calendar";
 import StudentLeave from "@/pages/staff/StudentLeave";
 import Homework from "@/pages/staff/teaching/Homework";
+import HomeworkOverview from "@/pages/staff/HomeworkOverview";
 import { ParentLayout } from "@/pages/parent/ParentLayout";
 import Pay from "@/pages/public/Pay";
 import Track from "@/pages/public/Track";
@@ -97,6 +98,7 @@ export default function App() {
               <Route path="classes/:sectionId/attendance" element={<Attendance />} />
               <Route path="classes/:sectionId/marks" element={<Marks />} />
               <Route path="classes/:sectionId/homework" element={<Homework />} />
+              <Route path="homework" element={<HomeworkOverview />} />
               <Route path="calendar" element={<Calendar />} />
               <Route path="student-leave" element={<StudentLeave />} />
               <Route path="assessments/:id" element={<MarksEntry />} />

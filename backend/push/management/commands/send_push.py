@@ -3,11 +3,16 @@
     python manage.py send_push --loop
 """
 
+import logging
 import time
 
 from django.core.management.base import BaseCommand
 
+from homework.notifications import send_evening_summary
 from push import service
+
+
+logger = logging.getLogger("lkms.push")
 
 
 class Command(BaseCommand):
@@ -19,6 +24,10 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         while True:
+            try:
+                send_evening_summary()
+            except Exception:  # a homework problem must not stop the other notifications
+                logger.exception("could not send the homework summary")
             sent = service.send_due()
             if sent or not options["loop"]:
                 self.stdout.write(f"Sent {sent} notification(s).")
