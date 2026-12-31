@@ -43,6 +43,11 @@ export function StaffLayout() {
                     My classes
                   </NavLink>
                 )}
+                {["admin", "principal", "office"].includes(user.role) && (
+                  <NavLink to="/staff/homework" className={navClass}>
+                    Homework
+                  </NavLink>
+                )}
                 {can("leave.apply") && (
                   <NavLink to="/staff/team" className={navClass}>
                     Staff leave

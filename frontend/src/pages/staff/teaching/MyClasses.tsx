@@ -15,11 +15,29 @@ export default function MyClasses() {
   const sections = useQuery({ queryKey: ["my-sections"], queryFn: () => api.get<MySection[]>("/academics/my-sections/") });
   const timetable = useQuery({ queryKey: ["my-timetable"], queryFn: () => api.get<TimetableEntry[]>("/academics/my-timetable/") });
 
+  const questions = useQuery({
+    queryKey: ["homework-questions"],
+    queryFn: () => api.get<{ id: number; section: number; section_label: string; title: string; count: number }[]>("/homework/questions/"),
+  });
+
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">My classes</h1>
       <ErrorNote error={sections.error} />
       <MyCovers />
+      {!!questions.data?.length && (
+        <Panel title="Parents' questions to answer">
+          <ul className="space-y-1">
+            {questions.data.map((q) => (
+              <li key={q.id}>
+                <Link to={`/staff/classes/${q.section}/homework?post=${q.id}`} className="text-sm text-primary underline-offset-4 hover:underline">
+                  {q.section_label}: {q.title} ({q.count})
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      )}
       {sections.data?.length === 0 && (
         <p className="rounded-lg border bg-background p-6 text-muted-foreground">
           You have no classes this session yet. The principal assigns class teachers and subjects under School setup.

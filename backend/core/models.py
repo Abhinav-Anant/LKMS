@@ -58,6 +58,10 @@ class SchoolProfile(models.Model):
         "UPI QR code", upload_to=RandomPath("school"), storage=get_private_storage, blank=True,
         help_text="The bank's QR picture. Leave empty to show a QR code made from the UPI ID.",
     )
+    homework_evening_summary = models.BooleanField(
+        default=False,
+        help_text="Send parents one homework notification in the evening instead of one for each post",
+    )
     office_can_collect_fees = models.BooleanField(
         default=False, help_text="Office staff may record fees paid at the office (cash, cheque)"
     )

@@ -6,6 +6,7 @@ message also reaches the app. It only writes rows; the `send_push` worker delive
 
 import json
 import logging
+from collections import defaultdict
 from datetime import timedelta
 
 from django.conf import settings
@@ -17,6 +18,7 @@ from core.models import SchoolProfile
 from messaging.models import OutgoingMessage
 from messaging.outbox import in_quiet_hours
 from messaging.templates import FOOTER
+from students.models import StudentGuardian
 
 from . import keys
 from .models import PushMessage, PushSubscription
@@ -45,7 +47,8 @@ def _message(subscription, title, body, url):
 def queue(rows):
     """Copy queued WhatsApp alerts to the devices of the parents they are for. Returns the rows created."""
     # Sign-in codes are never shown on a lock screen.
-    rows = [r for r in rows if r.kind == OutgoingMessage.Kind.ALERT]
+    # Homework is sent by homework/notifications.py, whether or not it also goes on WhatsApp.
+    rows = [r for r in rows if r.kind == OutgoingMessage.Kind.ALERT and r.event != "homework.posted"]
     if not rows:
         return []
     devices = {}
@@ -59,6 +62,25 @@ def queue(rows):
     return PushMessage.objects.bulk_create([
         _message(sub, school, row.text.removeprefix(f"{school}: ").removesuffix(FOOTER), _page(row))
         for row in rows for sub in devices.get(row.phone, [])
+    ])
+
+
+def tell_parents(items):
+    """App-only notifications: `items` are (student, body, url). Goes to every guardian who uses the app."""
+    if not items:
+        return []
+    phones = defaultdict(set)
+    for link in StudentGuardian.objects.filter(student__in=[s for s, _, _ in items]).select_related("guardian"):
+        phones[link.student_id].add(link.guardian.phone)
+    devices = defaultdict(list)
+    for sub in PushSubscription.objects.filter(
+        user__role="parent", user__is_active=True, user__phone__in=set().union(*phones.values()) if phones else set(),
+    ).select_related("user"):
+        devices[sub.user.phone].append(sub)
+    school = SchoolProfile.get().name
+    return PushMessage.objects.bulk_create([
+        _message(sub, school, body, url)
+        for student, body, url in items for phone in phones[student.pk] for sub in devices.get(phone, [])
     ])
 
 
